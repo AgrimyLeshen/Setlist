@@ -1,5 +1,10 @@
 # Setlist
 
+# Links:
+## Miro Board (User Stories/Tasks):
+https://miro.com/app/board/uXjVGmKXamI=/?share_link_id=564261931504
+
+
 
 
 ## Getting started
