@@ -26,7 +26,7 @@ function Homepage() {
       <HomepageGalleryWidget title="New Releases" items={[
         { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsH3ty40VXXuF1B00UiVjysjbB7Dao0SOfIw&s", alt: "Gallery Item 7" },
         { src: "https://upload.wikimedia.org/wikipedia/commons/a/a9/That%27s_the_Spirit.png", alt: "Gallery Item 8" },
-        { src: "https://www.rocksound.tv/images/uploads/articles/Trivium_2021.jpg", alt: "Gallery Item 9" }
+        { src: "https://i.scdn.co/image/ab67616d0000b27320508819fbd75f67bd1f9207", alt: "Gallery Item 9" }
       ]} />
     </>
   );
