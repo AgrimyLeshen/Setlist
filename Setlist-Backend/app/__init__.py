@@ -1,3 +1,4 @@
+import logging
 import os
 from functools import wraps
 from flask import Flask, jsonify, request
@@ -9,15 +10,25 @@ from app.models.listened_to import ListenedTo
 from app.models.user import User
 
 from app.services import password_service
+from app.services.base_dataset_service import BaseDatasetService
 from app.services.password_service import PasswordService
 
 
 def create_app():
     app: Flask = Flask(__name__)
+    setup_logging(app)
     create_database(app)
     create_services(app)
+    create_base_dataset(app)
     create_routes(app)
     return app
+
+def setup_logging(app: Flask):
+    if app.debug:
+        return
+    gunicorn_logger = logging.getLogger('gunicorn.error')
+    app.logger.handlers = gunicorn_logger.handlers
+    app.logger.setLevel(gunicorn_logger.level)
 
 def create_routes(app: Flask):
     from app.routes.health import health
@@ -74,3 +85,6 @@ def login_required(f):
             return jsonify({"message": "User not found"}), 401
         return f(user = user, *args, **kwargs)
     return decorated
+
+def create_base_dataset(app: Flask):
+    app.logger.info(BaseDatasetService.get_dataset())
