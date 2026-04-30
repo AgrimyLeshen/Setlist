@@ -20,7 +20,7 @@ class PasswordService:
     @staticmethod
     def generate_token(user_id: int):
         payload = {
-            "exp": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=1)).timestamp(),
+            "exp": (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=365)).timestamp(),
             "id": user_id,
         }
         return jwt.encode(payload, jwt_secret_key, algorithm="HS256")
