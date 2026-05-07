@@ -11,7 +11,4 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <Homepage />
   </StrictMode>,
-  <StrictMode>
-    <App />
-  </StrictMode>,
 )
