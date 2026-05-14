@@ -28,12 +28,12 @@ function HomepageGalleryWidget({
   return (
     <div className="HomepageGalleryWidget">
       <div className="flex items-center justify-between mb-4">
-         <h2 className="text-left px-5">{title}</h2>
+         <h2 className="text-left font-black px-5">{title}</h2>
          <button className='text-right text-[24px] text-black hover:text-gray-700'>Show More &gt;</button>
       </div>
       <hr></hr>
-      <div className='mt-8 pt-4 pb-4 mb-32 bg-gray-200 rounded-lg flex justify-center'>
-        <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[200px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
+      <div className='mt-8 pt-4 pb-4 mb-16 mx-24 bg-neutral-300 rounded-[20px] flex justify-center'>
+        <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
           &lt;
         </button>
         {displayedItems.map((item, index) => (
@@ -43,7 +43,7 @@ function HomepageGalleryWidget({
             </a>
           </button>
         ))}
-        <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[200px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
+        <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
           &gt;
         </button>
       </div>
