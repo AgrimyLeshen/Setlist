@@ -1,0 +1,21 @@
+from __future__ import annotations
+from typing import List
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.extensions import db
+
+
+class Episodes(db.Model):
+    __tablename__ = 'episodes'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(nullable=False)
+    artist: Mapped[str] = mapped_column(nullable=False, unique=True)
+    # reviews:
+    length: Mapped[int] = mapped_column(nullable=False)
+    # genres:
+    # tags:
+    # comments:
+
+    listened_to_episodes = relationship("ListenedToEpisodes", back_populates="episodes")
+    liked_episodes = relationship("LikedEpisodes", back_populates="episodes")
+    backlogs_episodes = relationship("BacklogsEpisodes", back_populates="episodes")
+    lists_episodes = relationship("ListsEpisodes", back_populates="episodes")

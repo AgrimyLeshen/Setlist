@@ -1,0 +1,21 @@
+from __future__ import annotations
+from typing import List
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+from app.extensions import db
+
+
+class Albums(db.Model):
+    __tablename__ = 'albums'
+    id: Mapped[int] = mapped_column(primary_key=True)
+    title: Mapped[str] = mapped_column(nullable=False)
+    artist: Mapped[str] = mapped_column(nullable=False)
+    #reviews:
+    #length: Mapped[int] = mapped_column(nullable=False)
+    #genres:
+    #comments:
+    cover_medium: Mapped[str] = mapped_column(nullable=False)
+
+    listened_to_albums = relationship("ListenedToAlbums", back_populates="albums")
+    liked_albums = relationship("LikedAlbums", back_populates="albums")
+    backlogs_albums = relationship("BacklogsAlbums", back_populates="albums")
+    lists_albums = relationship("ListsAlbums", back_populates="albums")

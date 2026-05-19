@@ -5,12 +5,30 @@ from flask import Flask, jsonify, request
 from sqlalchemy import inspect
 from app.extensions import db
 #insert models here
-from app.models.single import Single
-from app.models.listened_to import ListenedTo
-from app.models.user import User
+from app.models.users import Users
+from app.models.entries.albums import Albums
+from app.models.entries.singles import Singles
+from app.models.entries.episodes import Episodes
+
+from app.models.listened_to.listened_to_albums import ListenedToAlbums
+from app.models.listened_to.listened_to_singles import ListenedToSingles
+from app.models.listened_to.listened_to_episodes import ListenedToEpisodes
+
+from app.models.liked.liked_singles import LikedSingles
+from app.models.liked.liked_episodes import LikedEpisodes
+from app.models.liked.liked_albums import LikedAlbums
+
+from app.models.backlogs.backlogs_singles import BacklogsSingles
+from app.models.backlogs.backlogs_episodes import BacklogsEpisodes
+from app.models.backlogs.backlogs_albums import BacklogsAlbums
+
+from app.models.lists.liked_lists import LikedLists
+from app.models.lists.lists_albums import ListsAlbums
+from app.models.lists.lists_episodes import ListsEpisodes
+from app.models.lists.lists_singles import ListsSingles
+from app.models.lists.lists import Lists
 
 from app.services import password_service
-from app.services.base_dataset_service import BaseDatasetService
 from app.services.password_service import PasswordService
 
 
@@ -80,11 +98,12 @@ def login_required(f):
         if not user_id:
             return jsonify({"message": "Invalid or expired Token"}), 401
 
-        user = db.session.get(User, user_id)
+        user = db.session.get(Users, user_id)
         if not user:
             return jsonify({"message": "User not found"}), 401
         return f(user = user, *args, **kwargs)
     return decorated
 
 def create_base_dataset(app: Flask):
-    app.logger.info(BaseDatasetService.get_dataset())
+    from app.services.base_dataset_service import BaseDatasetService
+    app.logger.info(BaseDatasetService.get_dataset(app))

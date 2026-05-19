@@ -1,17 +1,20 @@
 import requests
+from app.extensions import db
+from app.models.entries.albums import Albums
 
 url = 'https://api.deezer.com/playlist/15209808403'
 album_request_base = 'https://api.deezer.com/album'
 
 class BaseDatasetService:
     @staticmethod
-    def get_dataset():
+    def get_dataset(app):
         data = requests.get(url).json()
         tracks = data['tracks']['data']
         albums = {}
 
         for track in tracks:
             album = track.get('album')
+            artist = track.get('artist').get('name')
 
             if not album:
                 continue
@@ -22,7 +25,8 @@ class BaseDatasetService:
                     'id': album_id,
                     'title': album['title'],
                     'cover_medium': album['cover_medium'],
-                    'type': 'album'
+                    'type': 'album',
+                    'artist': artist,
                 }
 
         corrected_albums = albums.copy()
@@ -38,8 +42,23 @@ class BaseDatasetService:
                 continue
 
             corrected_albums[album_id]['type'] = record_type
+        with app.app_context():
+            for album in list(corrected_albums.values()):
+                title = album.get('title')
+                cover_medium = album.get('cover_medium')
+                artist = album.get('artist')
+
+                value = Albums(
+                    title=title,
+                    cover_medium=cover_medium,
+                    artist=artist,
+                )
+                db.session.add(value)
+
+            db.session.commit()
 
         return corrected_albums
+
 
 
 

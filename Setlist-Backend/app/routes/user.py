@@ -1,8 +1,8 @@
 from flask import Blueprint, request, current_app
 
 from app import db, login_required
-from app.models.listened_to import ListenedTo
-from app.models.user import User
+from app.models.listened_to.listened_to_singles import ListenedToSingles
+from app.models.users import Users
 
 user = Blueprint('user', __name__)
 
@@ -19,13 +19,13 @@ def create_user():
     if not isinstance(username, str) or not isinstance(password, str) or not isinstance(email, str):
         return {"message": "Values must be strings"}, 400
 
-    if db.session.query(User).filter_by(name = username).first():
+    if db.session.query(Users).filter_by(name = username).first():
         return {"message": "Username already exists"}, 400
 
-    if db.session.query(User).filter_by(email = email).first():
+    if db.session.query(Users).filter_by(email = email).first():
         return {"message": "Email already exists"}, 400
 
-    user = User(name = username, email = email)
+    user = Users(name = username, email = email)
 
     user.set_password(password)
     db.session.add(user)
@@ -45,7 +45,7 @@ def login():
     if not isinstance(password, str) or not isinstance(email, str):
         return {"message": "Values must be strings"}, 400
 
-    user = db.session.query(User).filter_by(email = email).first()
+    user = db.session.query(Users).filter_by(email = email).first()
 
     if not user or not user.check_password(password):
         return {"message": "Invalid credentials"}, 401
@@ -55,7 +55,7 @@ def login():
 
 @user.route('/add_listened', methods=['POST'])
 @login_required
-def add_listened(user: User):
+def add_listened(users: Users):
     data = request.get_json()
     single_id = data['id']
     if not single_id:
@@ -64,13 +64,13 @@ def add_listened(user: User):
     if not isinstance(single_id, int):
         return {"message": "Id must be an int"}, 400
 
-    listened_to = ListenedTo(user_id = user.id, single_id = single_id)
+    listened_to = ListenedToSingles(user_id = user.id, single_id = single_id)
     db.session.add(listened_to)
     db.session.commit()
     return {"message": "Single added successfully to ListenedTo"}, 201
 
 @user.route('/get_listened_to', methods=['GET'])
 @login_required
-def get_listened_to(user: User):
+def get_listened_to(users: Users):
     entries = list(map(lambda it: it.single.title, user.listened_to))
     return {"entries": entries}
