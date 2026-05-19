@@ -13,7 +13,9 @@ class Lists(db.Model):
     # description
     last_index: Mapped[int] = mapped_column(nullable=False, default=0)
 
+    users = relationship("Users", back_populates="lists")
     liked_lists = relationship("LikedLists", back_populates="lists")
     lists_albums = relationship("ListsAlbums", back_populates="lists")
     lists_singles = relationship("ListsSingles", back_populates="lists")
     lists_episodes = relationship("ListsEpisodes", back_populates="lists")
+    list_comments = relationship("ListComments", back_populates="lists")

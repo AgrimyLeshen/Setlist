@@ -10,5 +10,5 @@ class LikedEpisodes(db.Model):
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     episode_id: Mapped[int] = mapped_column(Integer, ForeignKey('episodes.id', ondelete="CASCADE"))
 
-    users: Mapped["Users"] = relationship(back_populates='liked_episodes')
-    episodes: Mapped["Episodes"] = relationship(back_populates='liked_episodes')
+    users = relationship("Users", back_populates="liked_episodes")
+    episodes = relationship("Episodes", back_populates="liked_episodes")

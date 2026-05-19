@@ -18,4 +18,6 @@ class Singles(db.Model):
     listened_to_singles = relationship("ListenedToSingles", back_populates="singles")
     liked_singles = relationship("LikedSingles", back_populates="singles")
     backlogs_singles = relationship("BacklogsSingles", back_populates="singles")
+    ratings_singles = relationship("RatingsSingles", back_populates="singles")
     lists_singles = relationship("ListsSingles", back_populates="singles")
+    single_comments = relationship("SingleComments", back_populates="singles")

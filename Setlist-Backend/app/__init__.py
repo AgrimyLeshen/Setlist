@@ -4,8 +4,10 @@ from functools import wraps
 from flask import Flask, jsonify, request
 from sqlalchemy import inspect
 from app.extensions import db
+
 #insert models here
 from app.models.users import Users
+from app.models.friends import Friends
 from app.models.entries.albums import Albums
 from app.models.entries.singles import Singles
 from app.models.entries.episodes import Episodes
@@ -22,11 +24,24 @@ from app.models.backlogs.backlogs_singles import BacklogsSingles
 from app.models.backlogs.backlogs_episodes import BacklogsEpisodes
 from app.models.backlogs.backlogs_albums import BacklogsAlbums
 
+from app.models.ratings.ratings_singles import RatingsSingles
+from app.models.ratings.ratings_episodes import RatingsEpisodes
+from app.models.ratings.ratings_albums import RatingsAlbums
+
 from app.models.lists.liked_lists import LikedLists
 from app.models.lists.lists_albums import ListsAlbums
 from app.models.lists.lists_episodes import ListsEpisodes
 from app.models.lists.lists_singles import ListsSingles
 from app.models.lists.lists import Lists
+
+from app.models.comments.list_comments import ListComments
+from app.models.comments.single_comments import SingleComments
+from app.models.comments.album_comments import AlbumComments
+from app.models.comments.episode_comments import EpisodeComments
+from app.models.comments.liked_list_comments import LikedListComments
+from app.models.comments.liked_single_comments import LikedSingleComments
+from app.models.comments.liked_album_comments import LikedAlbumComments
+from app.models.comments.liked_episode_comments import LikedEpisodeComments
 
 from app.services import password_service
 from app.services.password_service import PasswordService
