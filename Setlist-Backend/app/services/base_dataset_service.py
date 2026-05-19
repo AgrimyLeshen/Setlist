@@ -5,6 +5,8 @@ from app.models.entries.albums import Albums
 url = 'https://api.deezer.com/playlist/15209808403'
 album_request_base = 'https://api.deezer.com/album'
 
+#base data entries to work with
+
 class BaseDatasetService:
     @staticmethod
     def get_dataset(app):
