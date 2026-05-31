@@ -1,11 +1,14 @@
+'use client';
 
-import HeaderButton from "../HeaderButton";
+import HeaderButton from "./HeaderButton";
 import HeaderProfile from "./HeaderProfile";
 import HeaderSearchbar from "./HeaderSearchbar";
 
 function Header() {
+  
+  
   return (
-    <div className="Header mb-8 flex flex-row h-[100px] w-screen justify-center fixed top-0 left-0 bg-white drop-shadow-lg z-50">
+    <div className="Header mb-8 flex flex-row h-[100px] h-max-[100px] w-screen justify-center fixed top-0 left-0 bg-white drop-shadow-lg z-50">
       <div className="Header mb-8 flex flex-row h-[100px] w-771/1000 ">
         <div className="order-0 w-1/4 h-full items-center justify-center">
           <button className="w-full h-full">
@@ -15,8 +18,8 @@ function Header() {
         <div className="order-1 w-1/4 h-full"/>
         <div className="order-2 w-1/2 h-full">
 
-          <HeaderButton text="Music" imageSrc="/MusicNote.svg" />
-          <HeaderButton text="Lists" imageSrc="/Notepad.svg" />
+          <HeaderButton text="Music" imageSrc="/MusicNote.svg" linkTo="/MusicPage" />
+          <HeaderButton text="Lists" imageSrc="/Notepad.svg" linkTo="/lists" />
 
           <HeaderSearchbar />
           

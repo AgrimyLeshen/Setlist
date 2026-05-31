@@ -6,13 +6,7 @@ type GalleryItem = {
   linkTo?: string;
 };
 
-function HomepageGalleryWidget({
-  title,
-  items,
-}: {
-  title: string;
-  items: GalleryItem[];
-}) {
+function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 5;
   const displayedItems = items.slice(currentIndex, currentIndex + itemsPerPage);
@@ -32,7 +26,7 @@ function HomepageGalleryWidget({
          <button className='text-right text-[24px] text-black hover:text-gray-700'>Show More &gt;</button>
       </div>
       <hr></hr>
-      <div className='mt-8 pt-4 pb-4 mb-16 mx-24 bg-neutral-300 rounded-[20px] flex justify-center'>
+      <div className='mt-8 py-4 mb-8 mx-24 bg-neutral-300 rounded-[20px] flex justify-center'>
         <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
           &lt;
         </button>
