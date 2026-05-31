@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 type GalleryItem = {
   src: string;
@@ -32,9 +33,9 @@ function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryI
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-            <a href={item.linkTo}>
+            <Link to={item.linkTo || '/'} className="w-full h-full">
               <img className="w-[200px] h-[200px] object-cover object-center" src={item.src} alt={item.alt} />
-            </a>
+            </Link>
           </button>
         ))}
         <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
