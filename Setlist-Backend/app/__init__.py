@@ -6,6 +6,8 @@ from sqlalchemy import inspect
 from app.extensions import db
 
 #insert models here
+
+#database---------------------------------------------------------------------
 from app.models.users import Users
 from app.models.friends import Friends
 from app.models.entries.albums import Albums
@@ -43,6 +45,7 @@ from app.models.comments.liked_single_comments import LikedSingleComments
 from app.models.comments.liked_album_comments import LikedAlbumComments
 from app.models.comments.liked_episode_comments import LikedEpisodeComments
 
+#services--------------------------------------------------------------------
 from app.services import password_service
 from app.services.password_service import PasswordService
 
@@ -52,7 +55,7 @@ def create_app():
     setup_logging(app)
     create_database(app)
     create_services(app)
-    create_base_dataset(app)
+    #create_base_dataset(app)
     create_routes(app)
     return app
 
@@ -72,6 +75,9 @@ def create_routes(app: Flask):
 
     from app.routes.single import single
     app.register_blueprint(single, url_prefix="/api/single")
+
+    from app.routes.base_dataset import base_dataset
+    app.register_blueprint(base_dataset, url_prefix="/api/base_dataset")
 
 def create_services(app: Flask):
     app.password_service = PasswordService()
