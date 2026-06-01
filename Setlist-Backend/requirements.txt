@@ -1,5 +1,6 @@
 Flask
 flask-sqlalchemy
+flask-cors
 gunicorn
 psycopg2-binary
 passlib
