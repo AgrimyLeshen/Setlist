@@ -12,6 +12,9 @@ class Users(db.Model):
     name: Mapped[str] = mapped_column(nullable=False, unique=True)
     email: Mapped[str] = mapped_column(nullable=False, unique=True)
 
+    friends_sent = relationship("Friends", foreign_keys="Friends.user1_id", back_populates="user1")
+    friends_received = relationship("Friends", foreign_keys="Friends.user2_id", back_populates="user2")
+
     listened_to_singles = relationship("ListenedToSingles", back_populates="users")
     listened_to_albums = relationship("ListenedToAlbums", back_populates="users")
     listened_to_episodes = relationship("ListenedToEpisodes", back_populates="users")
@@ -24,7 +27,21 @@ class Users(db.Model):
     backlogs_albums = relationship("BacklogsAlbums", back_populates="users")
     backlogs_episodes = relationship("BacklogsEpisodes", back_populates="users")
 
+    ratings_singles = relationship("RatingsSingles", back_populates="users")
+    ratings_albums = relationship("RatingsAlbums", back_populates="users")
+    ratings_episodes = relationship("RatingsEpisodes", back_populates="users")
+
+    lists = relationship("Lists", back_populates="users")
     liked_lists = relationship("LikedLists", back_populates="users")
+
+    list_comments = relationship("ListComments", back_populates="users")
+    album_comments = relationship("AlbumComments", back_populates="users")
+    single_comments = relationship("SingleComments", back_populates="users")
+    episode_comments = relationship("EpisodeComments", back_populates="users")
+    liked_list_comments = relationship("LikedListComments", back_populates="users")
+    liked_single_comments = relationship("LikedSingleComments", back_populates="users")
+    liked_album_comments = relationship("LikedAlbumComments", back_populates="users")
+    liked_episode_comments = relationship("LikedEpisodeComments", back_populates="users")
 
     def set_password(self, password: str):
         self.password = PasswordService.hash_password(password)

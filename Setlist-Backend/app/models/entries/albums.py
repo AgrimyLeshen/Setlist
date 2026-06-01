@@ -18,4 +18,6 @@ class Albums(db.Model):
     listened_to_albums = relationship("ListenedToAlbums", back_populates="albums")
     liked_albums = relationship("LikedAlbums", back_populates="albums")
     backlogs_albums = relationship("BacklogsAlbums", back_populates="albums")
+    ratings_albums = relationship("RatingsAlbums", back_populates="albums")
     lists_albums = relationship("ListsAlbums", back_populates="albums")
+    album_comments = relationship("AlbumComments", back_populates="albums")

@@ -1,14 +1,20 @@
 import requests
 from app.extensions import db
 from app.models.entries.albums import Albums
+from flask import current_app
 
 url = 'https://api.deezer.com/playlist/15209808403'
 album_request_base = 'https://api.deezer.com/album'
 
+
+# base data entries to work with
+
 class BaseDatasetService:
     @staticmethod
-    def get_dataset(app):
-        data = requests.get(url).json()
+    def get_base_dataset():
+
+        with current_app.app_context():
+            data = requests.get(url).json()
         tracks = data['tracks']['data']
         albums = {}
 
@@ -42,7 +48,7 @@ class BaseDatasetService:
                 continue
 
             corrected_albums[album_id]['type'] = record_type
-        with app.app_context():
+        with current_app.app_context():
             for album in list(corrected_albums.values()):
                 title = album.get('title')
                 cover_medium = album.get('cover_medium')
@@ -58,7 +64,3 @@ class BaseDatasetService:
             db.session.commit()
 
         return corrected_albums
-
-
-
-

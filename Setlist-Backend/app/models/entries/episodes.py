@@ -18,4 +18,6 @@ class Episodes(db.Model):
     listened_to_episodes = relationship("ListenedToEpisodes", back_populates="episodes")
     liked_episodes = relationship("LikedEpisodes", back_populates="episodes")
     backlogs_episodes = relationship("BacklogsEpisodes", back_populates="episodes")
+    ratings_episodes = relationship("RatingsEpisodes", back_populates="episodes")
     lists_episodes = relationship("ListsEpisodes", back_populates="episodes")
+    episode_comments = relationship("EpisodeComments", back_populates="episodes")

@@ -10,5 +10,5 @@ class LikedSingles(db.Model):
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     single_id: Mapped[int] = mapped_column(Integer, ForeignKey('singles.id', ondelete="CASCADE"))
 
-    users: Mapped["Users"] = relationship(back_populates='liked_singles')
-    singles: Mapped["Singles"] = relationship(back_populates='liked_singles')
+    users = relationship("Users", back_populates="liked_singles")
+    singles = relationship("Singles", back_populates="liked_singles")
