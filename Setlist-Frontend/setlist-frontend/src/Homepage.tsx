@@ -3,7 +3,7 @@ import Header from "./Header";
 import PageHeadline, { PageHeadlineType } from "./PageHeadline";
 import HeaderSpacer from "./HeaderSpacer";
 
-function Homepage() {
+export default function Homepage() {
   return (
     <>
       <Header />
@@ -58,5 +58,3 @@ function Homepage() {
     </>
   );
 }
-
-export default Homepage

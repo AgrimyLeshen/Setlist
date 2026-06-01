@@ -2,19 +2,46 @@ import Header from "./Header";
 import HeaderSpacer from "./HeaderSpacer";
 import MusicPageGalleryWidget from "./MusicPageGalleryWidget";
 import PageHeadline, { PageHeadlineType } from "./PageHeadline";
+import { useEffect, useState } from "react";
 
-function MusicPage() {
+type Entry = {
+  id: number,
+  title: string,
+  artist: string,
+  cover_medium: string
+}
+
+export default function MusicPage() {
+
+  const [entries, setEntries] = useState<Entry[]>([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/base_dataset/fetch")
+      .then(response => response.json())
+      .then(data => {
+        setEntries(Object.values(data));
+      })
+      .catch(console.error)
+  }, []);
+
   return (
     <>
         <Header />
         <HeaderSpacer />
-        <MusicPageGalleryWidget title="Popular this Week" items={[{ src: "/path/to/image1.jpg", alt: "Album 1", linkTo: "/EntryPage" }, { src: "/path/to/image1.jpg", alt: "Album 2" }, { src: "/path/to/image1.jpg", alt: "Album 3" }, { src: "/path/to/image1.jpg", alt: "Album 4" }, { src: "/path/to/image1.jpg", alt: "Album 5" }, { src: "/path/to/image1.jpg", alt: "Album 6" }, { src: "/path/to/image1.jpg", alt: "Album 7" }, { src: "/path/to/image1.jpg", alt: "Album 8" }, { src: "/path/to/image1.jpg", alt: "Album 9" }, { src: "/path/to/image1.jpg", alt: "Album 10" }, { src: "/path/to/image1.jpg", alt: "Album 11" },  { src: "/path/to/image2.jpg", alt: "Album 12" },  { src: "/path/to/image2.jpg", alt: "Album 13" },  { src: "/path/to/image2.jpg", alt: "Album 14" },  { src: "/path/to/image2.jpg", alt: "Album 15" },  { src: "/path/to/image2.jpg", alt: "Album 16" },  { src: "/path/to/image2.jpg", alt: "Album 17" },  { src: "/path/to/image2.jpg", alt: "Album 18" },  { src: "/path/to/image2.jpg", alt: "Album 19" },  { src: "/path/to/image2.jpg", alt: "Album 20" }]} />
-        <MusicPageGalleryWidget title="Charts" items={[{ src: "/path/to/image1.jpg", alt: "Album 1" }, { src: "/path/to/image1.jpg", alt: "Album 2" }, { src: "/path/to/image1.jpg", alt: "Album 3" }, { src: "/path/to/image1.jpg", alt: "Album 4" }, { src: "/path/to/image1.jpg", alt: "Album 5" }, { src: "/path/to/image1.jpg", alt: "Album 6" }, { src: "/path/to/image1.jpg", alt: "Album 7" }, { src: "/path/to/image1.jpg", alt: "Album 8" }, { src: "/path/to/image1.jpg", alt: "Album 9" }, { src: "/path/to/image1.jpg", alt: "Album 10" }, { src: "/path/to/image1.jpg", alt: "Album 11" },  { src: "/path/to/image2.jpg", alt: "Album 12" },  { src: "/path/to/image2.jpg", alt: "Album 13" },  { src: "/path/to/image2.jpg", alt: "Album 14" },  { src: "/path/to/image2.jpg", alt: "Album 15" },  { src: "/path/to/image2.jpg", alt: "Album 16" },  { src: "/path/to/image2.jpg", alt: "Album 17" },  { src: "/path/to/image2.jpg", alt: "Album 18" },  { src: "/path/to/image2.jpg", alt: "Album 19" },  { src: "/path/to/image2.jpg", alt: "Album 20" }]} />
+        <MusicPageGalleryWidget
+          title= "Popular this week"
+          items= {entries}
+        />
         <PageHeadline type={PageHeadlineType.TitleOnly} headlineText="Genres"/>
-        <MusicPageGalleryWidget title="Rock" items={[{ src: "/path/to/image1.jpg", alt: "Album 1" }, { src: "/path/to/image1.jpg", alt: "Album 2" }, { src: "/path/to/image1.jpg", alt: "Album 3" }, { src: "/path/to/image1.jpg", alt: "Album 4" }, { src: "/path/to/image1.jpg", alt: "Album 5" }, { src: "/path/to/image1.jpg", alt: "Album 6" }, { src: "/path/to/image1.jpg", alt: "Album 7" }, { src: "/path/to/image1.jpg", alt: "Album 8" }, { src: "/path/to/image1.jpg", alt: "Album 9" }, { src: "/path/to/image1.jpg", alt: "Album 10" }, { src: "/path/to/image1.jpg", alt: "Album 11" },  { src: "/path/to/image2.jpg", alt: "Album 12" },  { src: "/path/to/image2.jpg", alt: "Album 13" },  { src: "/path/to/image2.jpg", alt: "Album 14" },  { src: "/path/to/image2.jpg", alt: "Album 15" },  { src: "/path/to/image2.jpg", alt: "Album 16" },  { src: "/path/to/image2.jpg", alt: "Album 17" },  { src: "/path/to/image2.jpg", alt: "Album 18" },  { src: "/path/to/image2.jpg", alt: "Album 19" },  { src: "/path/to/image2.jpg", alt: "Album 20" }]} />
-        <MusicPageGalleryWidget title="Metal" items={[{ src: "/path/to/image1.jpg", alt: "Album 1" }, { src: "/path/to/image1.jpg", alt: "Album 2" }, { src: "/path/to/image1.jpg", alt: "Album 3" }, { src: "/path/to/image1.jpg", alt: "Album 4" }, { src: "/path/to/image1.jpg", alt: "Album 5" }, { src: "/path/to/image1.jpg", alt: "Album 6" }, { src: "/path/to/image1.jpg", alt: "Album 7" }, { src: "/path/to/image1.jpg", alt: "Album 8" }, { src: "/path/to/image1.jpg", alt: "Album 9" }, { src: "/path/to/image1.jpg", alt: "Album 10" }, { src: "/path/to/image1.jpg", alt: "Album 11" },  { src: "/path/to/image2.jpg", alt: "Album 12" },  { src: "/path/to/image2.jpg", alt: "Album 13" },  { src: "/path/to/image2.jpg", alt: "Album 14" },  { src: "/path/to/image2.jpg", alt: "Album 15" },  { src: "/path/to/image2.jpg", alt: "Album 16" },  { src: "/path/to/image2.jpg", alt: "Album 17" },  { src: "/path/to/image2.jpg", alt: "Album 18" },  { src: "/path/to/image2.jpg", alt: "Album 19" },  { src: "/path/to/image2.jpg", alt: "Album 20" }]} />
+        <MusicPageGalleryWidget
+          title= "Rock"
+          items= {entries}
+        />
+        <MusicPageGalleryWidget
+          title= "Metal"
+          items= {entries}
+        />
     </>
   );
 }
 
-export default MusicPage;

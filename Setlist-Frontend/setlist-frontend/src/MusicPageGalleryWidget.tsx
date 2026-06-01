@@ -1,12 +1,15 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 type GalleryItem = {
-  src: string;
-  alt: string;
-  linkTo?: string;
+  id: number,
+  title: string,
+  artist: string,
+  cover_medium: string
+  
 };
 
-function MusicPageGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
+export default function MusicPageGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 10;
   const displayedItems = items.slice(currentIndex, currentIndex + itemsPerPage);
@@ -38,9 +41,13 @@ function MusicPageGalleryWidget({ title, items}: { title: string; items: Gallery
                   &lt;
                 </button>
                 <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                  <a href={item.linkTo}>
-                    <img className="w-[200px] h-[200px] object-cover object-center" src={item.src} alt={item.alt} />
-                  </a>
+                  <Link to={`/album/${item.id}`}>
+                    <img 
+                      className="w-[200px] h-[200px] object-cover object-center"
+                      src={item.cover_medium}
+                      alt={item.title}
+                    />
+                  </Link>
                 </button>
               </>
             );
@@ -49,9 +56,13 @@ function MusicPageGalleryWidget({ title, items}: { title: string; items: Gallery
             return (
               <>
                 <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                  <a href={item.linkTo}>
-                    <img className="w-[200px] h-[200px] object-cover object-center" src={item.src} alt={item.alt} />
-                  </a>
+                  <Link to={`/album/${item.id}`}>
+                    <img 
+                      className="w-[200px] h-[200px] object-cover object-center"
+                      src={item.cover_medium}
+                      alt={item.title}
+                    />
+                  </Link>
                 </button>
                 <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50" key={index}>
                     &gt;
@@ -61,9 +72,13 @@ function MusicPageGalleryWidget({ title, items}: { title: string; items: Gallery
         } else {
               return (
               <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                <a href={item.linkTo}>
-                  <img className="w-[200px] h-[200px] object-cover object-center" src={item.src} alt={item.alt} />
-                </a>
+                <Link to={`/album/${item.id}`}>
+                  <img
+                    className="w-[200px] h-[200px] object-cover object-center"
+                    src={item.cover_medium}
+                    alt={item.title}
+                  />
+                </Link>
               </button>
             );
           }
@@ -72,5 +87,3 @@ function MusicPageGalleryWidget({ title, items}: { title: string; items: Gallery
     </div>
   );
 }
-
-export default MusicPageGalleryWidget;
