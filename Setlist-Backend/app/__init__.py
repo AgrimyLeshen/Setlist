@@ -4,6 +4,7 @@ from functools import wraps
 from flask import Flask, jsonify, request
 from sqlalchemy import inspect
 from app.extensions import db
+from flask_cors import CORS
 
 #insert models here
 
@@ -52,6 +53,12 @@ from app.services.password_service import PasswordService
 
 def create_app():
     app: Flask = Flask(__name__)
+
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": "http://localhost:5173"}}
+    )
+
     setup_logging(app)
     create_database(app)
     create_services(app)
