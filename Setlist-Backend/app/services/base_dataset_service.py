@@ -1,9 +1,11 @@
 import requests
 from app.extensions import db
 from app.models.entries.albums import Albums
+from app.models.entries.episodes import Episodes
+from app.models.entries.singles import Singles
 from flask import current_app
 
-url = 'https://api.deezer.com/playlist/15209808403'
+url = 'https://api.deezer.com/playlist/15355251883'
 album_request_base = 'https://api.deezer.com/album'
 
 
@@ -44,23 +46,38 @@ class BaseDatasetService:
             data = requests.get(album_request).json()
             record_type = data.get('record_type')
 
-            if not record_type or record_type not in ['single', 'album']:
-                continue
+            album['type'] = record_type
 
-            corrected_albums[album_id]['type'] = record_type
         with current_app.app_context():
             for album in list(corrected_albums.values()):
                 title = album.get('title')
                 cover_medium = album.get('cover_medium')
                 artist = album.get('artist')
+                record_type = album.get('type')
 
-                value = Albums(
-                    title=title,
-                    cover_medium=cover_medium,
-                    artist=artist,
-                )
+                if record_type == 'album':
+                    value = Albums(
+                        title=title,
+                        cover_medium=cover_medium,
+                        artist=artist,
+                    )
+                elif record_type == 'single':
+                    value = Singles(
+                        title=title,
+                        cover_medium=cover_medium,
+                        artist=artist,
+                    )
+                elif record_type == 'ep':
+                    value = Episodes(
+                        title=title,
+                        cover_medium=cover_medium,
+                        artist=artist,
+                    )
+                else:
+                    continue
+
                 db.session.add(value)
 
             db.session.commit()
-
+        print(corrected_albums)
         return corrected_albums

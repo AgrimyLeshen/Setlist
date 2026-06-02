@@ -9,11 +9,11 @@ class Albums(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)
     artist: Mapped[str] = mapped_column(nullable=False)
+    cover_medium: Mapped[str] = mapped_column(nullable=False)
     #reviews:
     #length: Mapped[int] = mapped_column(nullable=False)
     #genres:
     #comments:
-    cover_medium: Mapped[str] = mapped_column(nullable=False)
 
     listened_to_albums = relationship("ListenedToAlbums", back_populates="albums")
     liked_albums = relationship("LikedAlbums", back_populates="albums")

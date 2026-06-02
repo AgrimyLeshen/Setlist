@@ -9,8 +9,9 @@ class Singles(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)
     artist: Mapped[str] = mapped_column(nullable=False, unique=True)
+    cover_medium: Mapped[str] = mapped_column(nullable=False)
     # reviews:
-    length: Mapped[int] = mapped_column(nullable=False)
+    #length: Mapped[int] = mapped_column(nullable=False)
     # genres:
     # tags:
     # comments:
