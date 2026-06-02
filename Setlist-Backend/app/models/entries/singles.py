@@ -8,13 +8,21 @@ class Singles(db.Model):
     __tablename__ = 'singles'
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)
-    artist: Mapped[str] = mapped_column(nullable=False, unique=True)
+    artist: Mapped[str] = mapped_column(nullable=False)
     cover_medium: Mapped[str] = mapped_column(nullable=False)
     # reviews:
     #length: Mapped[int] = mapped_column(nullable=False)
     # genres:
     # tags:
     # comments:
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "artist": self.artist,
+            "cover_medium": self.cover_medium,
+        }
 
     listened_to_singles = relationship("ListenedToSingles", back_populates="singles")
     liked_singles = relationship("LikedSingles", back_populates="singles")

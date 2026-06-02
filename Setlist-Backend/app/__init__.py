@@ -47,8 +47,9 @@ from app.models.comments.liked_album_comments import LikedAlbumComments
 from app.models.comments.liked_episode_comments import LikedEpisodeComments
 
 #services--------------------------------------------------------------------
-from app.services import password_service
 from app.services.password_service import PasswordService
+from app.services.base_dataset_service import BaseDatasetService
+from app.services.album_service import AlbumService
 
 
 def create_app():
@@ -86,8 +87,13 @@ def create_routes(app: Flask):
     from app.routes.base_dataset import base_dataset
     app.register_blueprint(base_dataset, url_prefix="/api/base_dataset")
 
+    from app.routes.album import album
+    app.register_blueprint(album, url_prefix="/api/album")
+
 def create_services(app: Flask):
     app.password_service = PasswordService()
+    app.base_service = BaseDatasetService()
+    app.album_service = AlbumService()
 
 def create_database(app: Flask):
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("SQLALCHEMY_DATABASE_URI",

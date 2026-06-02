@@ -5,6 +5,7 @@ from app.extensions import db
 
 
 class Albums(db.Model):
+    query = None
     __tablename__ = 'albums'
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)
@@ -14,6 +15,14 @@ class Albums(db.Model):
     #length: Mapped[int] = mapped_column(nullable=False)
     #genres:
     #comments:
+
+    def to_dict(self):
+        return {
+            "id": self.id,
+            "title": self.title,
+            "artist": self.artist,
+            "cover_medium": self.cover_medium,
+        }
 
     listened_to_albums = relationship("ListenedToAlbums", back_populates="albums")
     liked_albums = relationship("LikedAlbums", back_populates="albums")
