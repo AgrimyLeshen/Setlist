@@ -15,7 +15,13 @@ album_request_base = 'https://api.deezer.com/album'
 
 class BaseDatasetService:
     @staticmethod
-    def get_base_dataset():
+    def initialize_dataset():
+
+        if db.session.query(Albums).first():
+            print("Dataset already initialized.")
+            return
+
+        print("Initializing dataset from Deezer...")
 
         with current_app.app_context():
             data = requests.get(url).json()
@@ -134,4 +140,18 @@ class BaseDatasetService:
 
             db.session.commit()
         print(corrected_albums)
-        return corrected_albums
+
+
+    @staticmethod
+    def get_base_dataset():
+        albums = db.session.query(Albums).all()
+        singles = db.session.query(Singles).all()
+        episodes = db.session.query(Episodes).all()
+
+        result = []
+
+        result.extend([a.to_dict() for a in albums])
+        result.extend([s.to_dict() for s in singles])
+        result.extend([e.to_dict() for e in episodes])
+
+        return result

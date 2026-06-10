@@ -63,6 +63,7 @@ def create_app():
     setup_logging(app)
     create_database(app)
     create_services(app)
+    create_base_dataset(app)
     create_routes(app)
     return app
 
@@ -133,3 +134,9 @@ def login_required(f):
             return jsonify({"message": "User not found"}), 401
         return f(user = user, *args, **kwargs)
     return decorated
+
+def create_base_dataset(app: Flask):
+    from app.services.base_dataset_service import BaseDatasetService
+    with app.app_context():
+        result = BaseDatasetService.initialize_dataset()
+        app.logger.info(result)
