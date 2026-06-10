@@ -49,7 +49,7 @@ from app.models.comments.liked_episode_comments import LikedEpisodeComments
 #services--------------------------------------------------------------------
 from app.services.password_service import PasswordService
 from app.services.base_dataset_service import BaseDatasetService
-from app.services.album_service import AlbumService
+from app.services.entry_service import EntryService
 
 
 def create_app():
@@ -63,7 +63,6 @@ def create_app():
     setup_logging(app)
     create_database(app)
     create_services(app)
-    #create_base_dataset(app)
     create_routes(app)
     return app
 
@@ -81,19 +80,16 @@ def create_routes(app: Flask):
     from app.routes.user import user
     app.register_blueprint(user, url_prefix="/api/user")
 
-    from app.routes.single import single
-    app.register_blueprint(single, url_prefix="/api/single")
-
     from app.routes.base_dataset import base_dataset
     app.register_blueprint(base_dataset, url_prefix="/api/base_dataset")
 
-    from app.routes.album import album
-    app.register_blueprint(album, url_prefix="/api/album")
+    from app.routes.entry import entry
+    app.register_blueprint(entry, url_prefix="/api/entry")
 
 def create_services(app: Flask):
     app.password_service = PasswordService()
     app.base_service = BaseDatasetService()
-    app.album_service = AlbumService()
+    app.entry_service = EntryService()
 
 def create_database(app: Flask):
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("SQLALCHEMY_DATABASE_URI",
@@ -137,7 +133,3 @@ def login_required(f):
             return jsonify({"message": "User not found"}), 401
         return f(user = user, *args, **kwargs)
     return decorated
-
-def create_base_dataset(app: Flask):
-    from app.services.base_dataset_service import BaseDatasetService
-    app.logger.info(BaseDatasetService.get_dataset(app))

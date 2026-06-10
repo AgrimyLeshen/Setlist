@@ -9,19 +9,25 @@ class Singles(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)
     artist: Mapped[str] = mapped_column(nullable=False)
+    type: Mapped[str] = mapped_column(nullable=False)
     cover_medium: Mapped[str] = mapped_column(nullable=False)
-    # reviews:
-    #length: Mapped[int] = mapped_column(nullable=False)
-    # genres:
-    # tags:
-    # comments:
+    duration: Mapped[int] = mapped_column(nullable=True)
+    genre: Mapped[str] = mapped_column(nullable=True)
+    label: Mapped[str] = mapped_column(nullable=True)
+    release_date: Mapped[str] = mapped_column(nullable=True)
+
 
     def to_dict(self):
         return {
             "id": self.id,
             "title": self.title,
             "artist": self.artist,
+            "type": self.type,
             "cover_medium": self.cover_medium,
+            "duration": self.duration,
+            "genre": self.genre,
+            "label": self.label,
+            "release_date": self.release_date
         }
 
     listened_to_singles = relationship("ListenedToSingles", back_populates="singles")
