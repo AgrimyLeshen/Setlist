@@ -5,7 +5,6 @@ from app.extensions import db
 
 
 class Albums(db.Model):
-    query = None
     __tablename__ = 'albums'
     id: Mapped[int] = mapped_column(primary_key=True)
     title: Mapped[str] = mapped_column(nullable=False)

@@ -5,7 +5,7 @@ from app.services.entry_service import EntryService
 entry = Blueprint('entry', __name__)
 
 # --------------------------------------------------------------------------------------
-# route for a single album, including all needed information for the frontend
+# route for a single entry, including all needed information for the frontend
 # --------------------------------------------------------------------------------------
 
 @entry.route('/<type>/<album_id>', methods=['GET'])

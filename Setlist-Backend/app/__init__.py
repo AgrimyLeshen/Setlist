@@ -5,6 +5,7 @@ from flask import Flask, jsonify, request
 from sqlalchemy import inspect
 from app.extensions import db
 from flask_cors import CORS
+from apscheduler.schedulers.background import BackgroundScheduler
 
 #insert models here
 
@@ -14,6 +15,7 @@ from app.models.friends import Friends
 from app.models.entries.albums import Albums
 from app.models.entries.singles import Singles
 from app.models.entries.episodes import Episodes
+from app.models.entries.charts import Charts
 
 from app.models.listened_to.listened_to_albums import ListenedToAlbums
 from app.models.listened_to.listened_to_singles import ListenedToSingles
@@ -50,6 +52,7 @@ from app.models.comments.liked_episode_comments import LikedEpisodeComments
 from app.services.password_service import PasswordService
 from app.services.base_dataset_service import BaseDatasetService
 from app.services.entry_service import EntryService
+from app.services.charts_service import ChartsService
 
 
 def create_app():
@@ -60,12 +63,20 @@ def create_app():
         resources={r"/api/*": {"origins": "http://localhost:5173"}}
     )
 
+    @app.route("/test")
+    def test():
+        return "test works"
+
     setup_logging(app)
     create_database(app)
     create_services(app)
     create_base_dataset(app)
+    debug_charts(app)
+    start_scheduler(app)
     create_routes(app)
     return app
+
+
 
 def setup_logging(app: Flask):
     if app.debug:
@@ -87,6 +98,9 @@ def create_routes(app: Flask):
     from app.routes.entry import entry
     app.register_blueprint(entry, url_prefix="/api/entry")
 
+    from app.routes.charts import charts
+    app.register_blueprint(charts, url_prefix="/api/charts")
+
 def create_services(app: Flask):
     app.password_service = PasswordService()
     app.base_service = BaseDatasetService()
@@ -99,7 +113,7 @@ def create_database(app: Flask):
 
     app.logger.info(f"Connecting to database: {app.config['SQLALCHEMY_DATABASE_URI']}")
     db.init_app(app)
-
+    app.logger.info(db.metadata.tables.keys())
     with app.app_context():
         inspector = inspect(db.engine)
         for table_name, table_obj in db.metadata.tables.items():
@@ -140,3 +154,17 @@ def create_base_dataset(app: Flask):
     with app.app_context():
         result = BaseDatasetService.initialize_dataset()
         app.logger.info(result)
+
+def debug_charts(app):
+    with app.app_context():
+        ChartsService.update_charts()
+
+def start_scheduler(app):
+    scheduler = BackgroundScheduler()
+    def job():
+        with app.app_context():
+            ChartsService.update_charts()
+
+    # update every week (Monday 03:00)
+    scheduler.add_job(job, "cron", day_of_week="mon", hour=3, minute=0)
+    scheduler.start()
