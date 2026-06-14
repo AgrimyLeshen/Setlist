@@ -9,7 +9,8 @@ class RatingsAlbums(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     album_id: Mapped[int] = mapped_column(Integer, ForeignKey('albums.id', ondelete="CASCADE"))
-    rating: Mapped[float] = mapped_column(Float, default= 0)
+    rating: Mapped[int] = mapped_column(Integer, default= 0)
+    rank: Mapped[int] = mapped_column(Integer, nullable=False)
 
     users: Mapped["Users"] = relationship(back_populates='ratings_albums')
     albums: Mapped["Albums"] = relationship(back_populates='ratings_albums')

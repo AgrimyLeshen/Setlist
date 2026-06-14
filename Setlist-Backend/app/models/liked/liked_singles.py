@@ -9,6 +9,7 @@ class LikedSingles(db.Model):
     id: Mapped[int] = mapped_column(primary_key=True)
     user_id: Mapped[int] = mapped_column(Integer, ForeignKey('users.id', ondelete="CASCADE"))
     single_id: Mapped[int] = mapped_column(Integer, ForeignKey('singles.id', ondelete="CASCADE"))
+    rank: Mapped[int] = mapped_column(Integer, nullable=False)
 
     users = relationship("Users", back_populates="liked_singles")
     singles = relationship("Singles", back_populates="liked_singles")
