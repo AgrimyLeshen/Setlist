@@ -1,8 +1,9 @@
-from flask import Blueprint, request, current_app
+from flask import Blueprint, request, current_app, jsonify
 
 from app import db, login_required
 from app.models.listened_to.listened_to_singles import ListenedToSingles
 from app.models.users import Users
+from app.services.users_service import UsersService
 
 user = Blueprint('user', __name__)
 
@@ -53,24 +54,9 @@ def login():
     token = current_app.password_service.generate_token(user.id)
     return {"token": token}, 200
 
-@user.route('/add_listened', methods=['POST'])
+@user.route('/me/like' , methods=['GET'])
 @login_required
-def add_listened(users: Users):
-    data = request.get_json()
-    single_id = data['id']
-    if not single_id:
-        return {"message": "Single id not provided"}, 400
-
-    if not isinstance(single_id, int):
-        return {"message": "Id must be an int"}, 400
-
-    listened_to = ListenedToSingles(user_id = user.id, single_id = single_id)
-    db.session.add(listened_to)
-    db.session.commit()
-    return {"message": "Single added successfully to ListenedTo"}, 201
-
-@user.route('/get_listened_to', methods=['GET'])
-@login_required
-def get_listened_to(users: Users):
-    entries = list(map(lambda it: it.single.title, user.listened_to))
-    return {"entries": entries}
+def get_all_liked(user):
+    page = request.args.get('page', 1, type=int)
+    data = UsersService.get_all_liked_entries(user, page)
+    return jsonify(data)

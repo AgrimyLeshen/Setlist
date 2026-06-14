@@ -11,6 +11,11 @@ class Users(db.Model):
     password: Mapped[str] = mapped_column(nullable=False)
     name: Mapped[str] = mapped_column(nullable=False, unique=True)
     email: Mapped[str] = mapped_column(nullable=False, unique=True)
+    profile_picture: Mapped[str] = mapped_column(nullable=True, unique=False)
+    last_liked_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
+    last_listened_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
+    last_backlogs_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
+    last_rated_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
 
     friends_sent = relationship("Friends", foreign_keys="Friends.user1_id", back_populates="user1")
     friends_received = relationship("Friends", foreign_keys="Friends.user2_id", back_populates="user2")
