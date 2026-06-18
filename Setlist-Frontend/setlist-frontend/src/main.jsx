@@ -14,7 +14,7 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path="/" element={<Homepage />} />
         <Route path="/MusicPage" element={<MusicPage />} />
-        <Route path="/EntryPage" element={<EntryPage />} />
+        <Route path="/EntryPage/:id" element={<EntryPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -9,12 +9,12 @@ export default function Homepage() {
       <Header />
       <HeaderSpacer />
         <HomepageGalleryWidget title="Top Albums this Week" items={[
-          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_nqUdlpvStAnuFjQPcp1tmEwF5K3XXfBDA" },
-          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_kcLrqiPAB-8kuIW_2goJN4IKxQVdxPV_w" },
-          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_nqUdlpvStAnuFjQPcp1tmEwF5K3XXfBDA" },
-          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2" },
-          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_nqUdlpvStAnuFjQPcp1tmEwF5K3XXfBDA" },
-          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_kcLrqiPAB-8kuIW_2goJN4IKxQVdxPV_w" },
+          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "/EntryPage" },
+          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "/EntryPage" },
+          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "/EntryPage" },
+          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "/EntryPage" },
+          { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "/EntryPage" },
+          { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "/EntryPage" },
           { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_nqUdlpvStAnuFjQPcp1tmEwF5K3XXfBDA" },
           { src: "https://bulletformyvalentine.com/wp-content/uploads/sites/11019/2021/07/BULLET-FOR-MY-VALENTINE.jpg", alt: "Gallery Item 2", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_kcLrqiPAB-8kuIW_2goJN4IKxQVdxPV_w" },
           { src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcJwA5D9sKuKkRqbxXLRCm3zbiEwSgs0ckOw&s", alt: "Gallery Item 1", linkTo: "https://www.youtube.com/playlist?list=OLAK5uy_nqUdlpvStAnuFjQPcp1tmEwF5K3XXfBDA" },
