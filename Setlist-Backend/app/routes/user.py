@@ -54,6 +54,12 @@ def login():
     token = current_app.password_service.generate_token(user.id)
     return {"token": token}, 200
 
+@user.route('/me/lists', methods=['GET'])
+@login_required
+def get_all_lists(user):
+    data = UsersService.get_all_lists(user)
+    return jsonify(data)
+
 @user.route('/me/like' , methods=['GET'])
 @login_required
 def get_all_liked(user):

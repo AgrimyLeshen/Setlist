@@ -101,6 +101,9 @@ def create_routes(app: Flask):
     from app.routes.charts import charts
     app.register_blueprint(charts, url_prefix="/api/charts")
 
+    from app.routes.list import list
+    app.register_blueprint(list, url_prefix="/api/list")
+
 def create_services(app: Flask):
     app.password_service = PasswordService()
     app.base_service = BaseDatasetService()
