@@ -61,3 +61,8 @@ def rate_album(user, album_id):
     rating = data['rating']
     InteractionService.rate_entry(user, album_id, rating)
     return {'message': 'Album rated successfully'}, 200
+
+@entry.route('/<album_id>/rating' , methods=['GET'])
+def get_album_rating(album_id):
+    data = EntryService.get_entry_rating(album_id)
+    return jsonify(data), 200

@@ -66,3 +66,30 @@ def get_all_liked(user):
     page = request.args.get('page', 1, type=int)
     data = UsersService.get_all_liked_entries(user, page)
     return jsonify(data)
+
+@user.route('/me/listen' , methods=['GET'])
+@login_required
+def get_all_listened(user):
+    page = request.args.get('page', 1, type=int)
+    data = UsersService.get_all_listened_entries(user, page)
+    return jsonify(data)
+
+@user.route('/me/backlogs' , methods=['GET'])
+@login_required
+def get_all_backlogs(user):
+    page = request.args.get('page', 1, type=int)
+    data = UsersService.get_all_backlogs_entries(user, page)
+    return jsonify(data)
+
+@user.route('/me/rated' , methods=['GET'])
+@login_required
+def get_all_rated(user):
+    page = request.args.get('page', 1, type=int)
+    data = UsersService.get_all_rated_entries(user, page)
+    return jsonify(data)
+
+@user.route('/me/rating' , methods=['GET'])
+@login_required
+def get_user_rating(user):
+    data = UsersService.get_user_rating(user)
+    return jsonify(data)

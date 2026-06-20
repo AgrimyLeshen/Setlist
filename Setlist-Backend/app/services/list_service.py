@@ -174,7 +174,7 @@ class ListService:
             return
 
     @staticmethod
-    def get_list_content(list_id):
+    def get_list_content(list_id, page):
         list_ = db.session.get(Lists, list_id)
         if not list_:
             return None
@@ -213,13 +213,15 @@ class ListService:
         for item in results:
             item.pop("rank")
 
+        paginated_results = results[(page - 1) * 50 : page * 50]
+
         return {
             "id": list_.id,
             "name": list_.name,
             "description": list_.description,
             "creator": creator_name,
             "creator_pfp": creator_pfp,
-            "content": results
+            "content": paginated_results
         }
 
     @staticmethod

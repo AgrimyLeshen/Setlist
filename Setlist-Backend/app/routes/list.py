@@ -53,7 +53,8 @@ def delete_from_list(user, list_id, entry_id):
 
 @list.route('/content/<list_id>', methods=['GET'])
 def get_list_content(list_id):
-    data = ListService.get_list_content(list_id)
+    page = request.args.get('page', 1, type=int)
+    data = ListService.get_list_content(list_id, page)
     return (data)
 
 @list.route('/popular', methods=['GET'])

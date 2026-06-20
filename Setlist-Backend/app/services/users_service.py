@@ -1,6 +1,19 @@
+from importlib.metadata import distribution
+
 import requests
+from sqlalchemy import func
+
 from app.extensions import db
+from app.models.backlogs.backlogs_albums import BacklogsAlbums
+from app.models.backlogs.backlogs_episodes import BacklogsEpisodes
+from app.models.backlogs.backlogs_singles import BacklogsSingles
+from app.models.listened_to.listened_to_albums import ListenedToAlbums
+from app.models.listened_to.listened_to_episodes import ListenedToEpisodes
+from app.models.listened_to.listened_to_singles import ListenedToSingles
 from app.models.lists.lists import Lists
+from app.models.ratings.ratings_albums import RatingsAlbums
+from app.models.ratings.ratings_episodes import RatingsEpisodes
+from app.models.ratings.ratings_singles import RatingsSingles
 from app.models.users import Users
 from app.models.entries.albums import Albums
 from app.models.entries.episodes import Episodes
@@ -78,3 +91,119 @@ class UsersService:
             returnable_data.append(entry.to_dict())
 
         return returnable_data[(page-1) * 50: page * 50]
+
+    def get_all_listened_entries(user: Users, page: int = 1):
+
+        listened_to_albums: list = db.session.query(ListenedToAlbums).where(ListenedToAlbums.user_id == user.id)
+        listened_to_singles: list = db.session.query(ListenedToSingles).where(ListenedToSingles.user_id == user.id)
+        listened_to_episodes: list = db.session.query(ListenedToEpisodes).where(ListenedToEpisodes.user_id == user.id)
+
+        merged = []
+
+        merged.extend(listened_to_albums)
+        merged.extend(listened_to_singles)
+        merged.extend(listened_to_episodes)
+
+        merged.sort(key=lambda item: item.rank, reverse=True)
+
+        returnable_data = []
+
+        for item in merged:
+            entry = None
+            if isinstance(item, ListenedToAlbums):
+                entry = db.session.get(Albums, item.album_id)
+            elif isinstance(item, ListenedToSingles):
+                entry = db.session.get(Singles, item.single_id)
+            elif isinstance(item, ListenedToEpisodes):
+                entry = db.session.get(Episodes, item.episode_id)
+            else:
+                continue
+
+            returnable_data.append(entry.to_dict())
+
+        return returnable_data[(page - 1) * 50: page * 50]
+
+    def get_all_backlogs_entries(user: Users, page: int = 1):
+
+        album_backlogs: list = db.session.query(BacklogsAlbums).where(BacklogsAlbums.user_id == user.id)
+        single_backlogs: list = db.session.query(BacklogsSingles).where(BacklogsSingles.user_id == user.id)
+        episode_backlogs: list = db.session.query(BacklogsEpisodes).where(BacklogsEpisodes.user_id == user.id)
+
+        merged = []
+
+        merged.extend(album_backlogs)
+        merged.extend(single_backlogs)
+        merged.extend(episode_backlogs)
+
+        merged.sort(key=lambda item: item.rank, reverse=True)
+
+        returnable_data = []
+
+        for item in merged:
+            entry = None
+            if isinstance(item, BacklogsAlbums):
+                entry = db.session.get(Albums, item.album_id)
+            elif isinstance(item, BacklogsSingles):
+                entry = db.session.get(Singles, item.single_id)
+            elif isinstance(item, BacklogsEpisodes):
+                entry = db.session.get(Episodes, item.episode_id)
+            else:
+                continue
+
+            returnable_data.append(entry.to_dict())
+
+        return returnable_data[(page - 1) * 50: page * 50]
+
+    def get_all_rated_entries(user: Users, page: int = 1):
+
+        rated_albums: list = db.session.query(RatingsAlbums).where(RatingsAlbums.user_id == user.id)
+        rated_singles: list = db.session.query(RatingsSingles).where(RatingsSingles.user_id == user.id)
+        rated_episodes: list = db.session.query(RatingsEpisodes).where(RatingsEpisodes.user_id == user.id)
+
+        merged = []
+
+        merged.extend(rated_albums)
+        merged.extend(rated_singles)
+        merged.extend(rated_episodes)
+
+        merged.sort(key=lambda item: item.rank, reverse=True)
+
+        returnable_data = []
+
+        for item in merged:
+            entry = None
+            if isinstance(item, RatingsAlbums):
+                entry = db.session.get(Albums, item.album_id)
+            elif isinstance(item, RatingsSingles):
+                entry = db.session.get(Singles, item.single_id)
+            elif isinstance(item, RatingsEpisodes):
+                entry = db.session.get(Episodes, item.episode_id)
+            else:
+                continue
+
+            returnable_data.append(entry.to_dict())
+
+        return returnable_data[(page - 1) * 50: page * 50]
+
+    @staticmethod
+    def get_user_rating(user):
+
+        distribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+
+        tables = [
+            RatingsAlbums,
+            RatingsSingles,
+            RatingsEpisodes
+        ]
+
+        for table in tables:
+            results = (
+                db.session.query(table.rating, func.count(table.id))
+                .filter(table.user_id == user.id)
+                .group_by(table.rating)
+                .all()
+            )
+            for rating, count in results:
+                distribution[rating] += count
+
+        return distribution
