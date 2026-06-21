@@ -1,4 +1,5 @@
 import requests
+from sqlalchemy import func
 
 from app.extensions import db
 from app.models.entries.albums import Albums
@@ -91,6 +92,60 @@ def _remove_episode(list_, episode):
 
 
 class ListService:
+
+    @staticmethod
+    def get_new_lists(page: int = 1):
+        offset = (page -1) * 30
+
+        lists = (db.session.query(Lists).order_by(Lists.id.desc()).offset(offset).limit(30).all())
+
+        results = []
+
+        for list_ in lists:
+            creator = db.session.get(Users, list_.creator_id)
+
+            results.append({
+                "id": list_.id,
+                "name": list_.name,
+                "description": list_.description,
+                "creator": creator.name,
+                "creator_pfp": creator.profile_picture,
+                "likes": db.session.query(LikedLists).filter(LikedLists.list_id == list_.id).count(),
+                "preview_covers": ListService.get_preview_covers(list_)
+            })
+        return results
+
+    @staticmethod
+    def get_popular_lists(page: int = 1):
+        offset = (page -1) * 30
+
+        like_counts = (db.session.query(LikedLists.list_id,func.count(LikedLists.user_id).label("like_count"))
+            .group_by(LikedLists.list_id)
+            .order_by(func.count(LikedLists.user_id).desc())
+            .limit(30)
+            .offset(offset)
+            .all()
+        )
+
+        results = []
+
+        for list_id, like_count in like_counts:
+            list_ = db.session.get(Lists, list_id)
+            if not list_:
+                continue
+
+            creator = db.session.get(Users, list_.creator_id)
+
+            results.append({
+                "id": list_.id,
+                "name": list_.name,
+                "description": list_.description,
+                "creator": creator.name,
+                "creator_pfp": creator.profile_picture,
+                "likes": like_count,
+                "preview_covers": ListService.get_preview_covers(list_)
+            })
+        return results
 
     @staticmethod
     def create_list(user, name, description):

@@ -88,10 +88,10 @@ def get_all_rated(user):
     data = UsersService.get_all_rated_entries(user, page)
     return jsonify(data)
 
-@user.route('/me/rating' , methods=['GET'])
+@user.route('/me/statistics' , methods=['GET'])
 @login_required
-def get_user_rating(user):
-    data = UsersService.get_user_rating(user)
+def get_user_statistics(user):
+    data = UsersService.get_user_statistics(user)
     return jsonify(data)
 
 @user.route('/me/lists/like' , methods=['GET'])

@@ -77,6 +77,12 @@ def get_all_comments(user, album_id):
     data = CommentService.get_all_comments(user, album_id)
     return jsonify(data), 200
 
+@entry.route('/comments/popular' , methods=['GET'])
+@login_required
+def get_popular_comments(user):
+    data = CommentService.get_most_liked_comments(user)
+    return jsonify(data), 200
+
 @entry.route('/<album_id>/comments' , methods=['POST'])
 @login_required
 def post_new_comment(user, album_id):

@@ -7,6 +7,14 @@ from app.extensions import db
 from app.models.backlogs.backlogs_albums import BacklogsAlbums
 from app.models.backlogs.backlogs_episodes import BacklogsEpisodes
 from app.models.backlogs.backlogs_singles import BacklogsSingles
+from app.models.comments.album_comments import AlbumComments
+from app.models.comments.episode_comments import EpisodeComments
+from app.models.comments.liked_album_comments import LikedAlbumComments
+from app.models.comments.liked_episode_comments import LikedEpisodeComments
+from app.models.comments.liked_list_comments import LikedListComments
+from app.models.comments.liked_single_comments import LikedSingleComments
+from app.models.comments.list_comments import ListComments
+from app.models.comments.single_comments import SingleComments
 from app.models.listened_to.listened_to_albums import ListenedToAlbums
 from app.models.listened_to.listened_to_episodes import ListenedToEpisodes
 from app.models.listened_to.listened_to_singles import ListenedToSingles
@@ -24,6 +32,7 @@ from app.models.liked.liked_albums import LikedAlbums
 from app.models.liked.liked_episodes import LikedEpisodes
 from app.models.liked.liked_singles import LikedSingles
 from app.services.list_service import ListService
+from app.services.statistics_service import StatisticsService
 
 
 class UsersService:
@@ -51,13 +60,21 @@ class UsersService:
             creator_name = creator.name
             creator_pfp = creator.profile_picture
 
+            like_count = (db.session.query(LikedLists).filter(LikedLists.list_id == list_.id).count())
+            liked_by_user = (db.session.query(LikedLists.id).filter(LikedLists.list_id == list_.id,LikedLists.user_id == user.id)
+                .first()
+                is not None
+            )
+
             results.append({
                 "id": list_.id,
                 "name": list_.name,
                 "description": list_.description,
                 "creator": creator_name,
                 "creator_pfp": creator_pfp,
-                "preview_covers": ListService.get_preview_covers(list_)
+                "preview_covers": ListService.get_preview_covers(list_),
+                "like_count": like_count,
+                "like_status": liked_by_user
             })
         return results
 
@@ -172,7 +189,6 @@ class UsersService:
         returnable_data = []
 
         for item in merged:
-            entry = None
             if isinstance(item, RatingsAlbums):
                 entry = db.session.get(Albums, item.album_id)
             elif isinstance(item, RatingsSingles):
@@ -182,7 +198,10 @@ class UsersService:
             else:
                 continue
 
-            returnable_data.append(entry.to_dict())
+            returnable_data.append({
+                **entry.to_dict(),
+                "user_status": StatisticsService.get_user_entry_status(user.id, entry.id)
+            })
 
         return returnable_data[(page - 1) * 50: page * 50]
 
@@ -190,6 +209,7 @@ class UsersService:
     def get_user_rating(user):
 
         distribution = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
+        total = 0
 
         tables = [
             RatingsAlbums,
@@ -206,8 +226,12 @@ class UsersService:
             )
             for rating, count in results:
                 distribution[rating] += count
+                total += count
 
-        return distribution
+        return {
+            "distribution": distribution,
+            "total_rated": total
+        }
 
     @staticmethod
     def get_all_liked_lists(user: Users):
@@ -237,3 +261,33 @@ class UsersService:
                 "preview_covers": ListService.get_preview_covers(entry)
             })
         return results
+
+    @staticmethod
+    def get_user_statistics(user):
+        return {
+            "liked": (
+                    db.session.query(LikedAlbums).filter_by(user_id=user.id).count()
+                    + db.session.query(LikedSingles).filter_by(user_id=user.id).count()
+                    + db.session.query(LikedEpisodes).filter_by(user_id=user.id).count()
+            ),
+
+            "listened": (
+                    db.session.query(ListenedToAlbums).filter_by(user_id=user.id).count()
+                    + db.session.query(ListenedToSingles).filter_by(user_id=user.id).count()
+                    + db.session.query(ListenedToEpisodes).filter_by(user_id=user.id).count()
+            ),
+
+            "backlog": (
+                    db.session.query(BacklogsAlbums).filter_by(user_id=user.id).count()
+                    + db.session.query(BacklogsSingles).filter_by(user_id=user.id).count()
+                    + db.session.query(BacklogsEpisodes).filter_by(user_id=user.id).count()
+            ),
+
+            "ratings": UsersService.get_user_rating(user),
+
+            "lists": (
+                db.session.query(Lists)
+                .filter(Lists.creator_id == user.id)
+                .count()
+            ),
+        }

@@ -55,12 +55,17 @@ def delete_from_list(user, list_id, entry_id):
 def get_list_content(list_id):
     page = request.args.get('page', 1, type=int)
     data = ListService.get_list_content(list_id, page)
-    return (data)
+    return jsonify(data)
+
+@list.route('/newest', methods=['GET'])
+def get_newest_lists():
+    data = ListService.get_new_lists()
+    return jsonify(data)
 
 @list.route('/popular', methods=['GET'])
 def get_popular_lists():
     data = ListService.get_popular_lists()
-    return (data)
+    return jsonify(data)
 
 @list.route('/<list_id>/like', methods=['PATCH'])
 @login_required
