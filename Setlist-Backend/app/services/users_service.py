@@ -10,6 +10,7 @@ from app.models.backlogs.backlogs_singles import BacklogsSingles
 from app.models.listened_to.listened_to_albums import ListenedToAlbums
 from app.models.listened_to.listened_to_episodes import ListenedToEpisodes
 from app.models.listened_to.listened_to_singles import ListenedToSingles
+from app.models.lists.liked_lists import LikedLists
 from app.models.lists.lists import Lists
 from app.models.ratings.ratings_albums import RatingsAlbums
 from app.models.ratings.ratings_episodes import RatingsEpisodes
@@ -207,3 +208,32 @@ class UsersService:
                 distribution[rating] += count
 
         return distribution
+
+    @staticmethod
+    def get_all_liked_lists(user: Users):
+        liked_lists = db.session.query(LikedLists).where(LikedLists.user_id == user.id).all()
+
+        liked_lists.sort(key=lambda item: item.rank, reverse=True)
+
+        results = []
+
+        for list in liked_lists:
+            entry = None
+            if isinstance(list, LikedLists):
+                entry = db.session.get(Lists, list.list_id)
+            else:
+                continue
+
+            creator = db.session.get(Users, entry.creator_id)
+            creator_name = creator.name
+            creator_pfp = creator.profile_picture
+
+            results.append({
+                "id": entry.id,
+                "name": entry.name,
+                "description": entry.description,
+                "creator": creator_name,
+                "creator_pfp": creator_pfp,
+                "preview_covers": ListService.get_preview_covers(entry)
+            })
+        return results

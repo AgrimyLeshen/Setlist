@@ -93,3 +93,9 @@ def get_all_rated(user):
 def get_user_rating(user):
     data = UsersService.get_user_rating(user)
     return jsonify(data)
+
+@user.route('/me/lists/like' , methods=['GET'])
+@login_required
+def get_all_liked_lists(user):
+    data = UsersService.get_all_liked_lists(user)
+    return jsonify(data)

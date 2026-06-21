@@ -61,3 +61,15 @@ def get_list_content(list_id):
 def get_popular_lists():
     data = ListService.get_popular_lists()
     return (data)
+
+@list.route('/<list_id>/like', methods=['PATCH'])
+@login_required
+def like_list(user, list_id):
+    ListService.like_list(user, list_id)
+    return {'message': 'List liked successfully'}, 200
+
+@list.route('/<list_id>/like', methods=['DELETE'])
+@login_required
+def unlike_list(user, list_id):
+    ListService.unlike_list(user, list_id)
+    return {'message': 'List unliked successfully'}, 200

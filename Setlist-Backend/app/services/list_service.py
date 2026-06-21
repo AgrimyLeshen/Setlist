@@ -4,6 +4,7 @@ from app.extensions import db
 from app.models.entries.albums import Albums
 from app.models.entries.episodes import Episodes
 from app.models.entries.singles import Singles
+from app.models.lists.liked_lists import LikedLists
 from app.models.lists.lists import Lists
 from app.models.lists.lists_albums import ListsAlbums
 from app.models.lists.lists_episodes import ListsEpisodes
@@ -250,3 +251,24 @@ class ListService:
             entry["cover"]
             for entry in entries[:3]
         ]
+
+    @staticmethod
+    def like_list(user, list_id):
+        ranking = user.last_liked_list_index
+        list_ = db.session.get(Lists, list_id)
+        if not list_:
+            return
+
+        new_entry = LikedLists(list_id=list_id, user_id=user.id, rank=ranking)
+        user.last_liked_list_index = ranking + 1
+
+        db.session.add(new_entry)
+        db.session.commit()
+
+    @staticmethod
+    def unlike_list(user, list_id):
+        db_entry = db.session.query(LikedLists).where(LikedLists.user_id == user.id, LikedLists.list_id == list_id).first()
+        if db_entry is None:
+            return
+        db.session.delete(db_entry)
+        db.session.commit()

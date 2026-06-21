@@ -16,6 +16,8 @@ class Users(db.Model):
     last_listened_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
     last_backlogs_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
     last_rated_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
+    last_liked_list_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
+    last_liked_comment_index: Mapped[int] = mapped_column(nullable=False, unique=False, default=0)
 
     friends_sent = relationship("Friends", foreign_keys="Friends.user1_id", back_populates="user1")
     friends_received = relationship("Friends", foreign_keys="Friends.user2_id", back_populates="user2")
