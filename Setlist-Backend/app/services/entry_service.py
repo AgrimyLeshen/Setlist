@@ -11,20 +11,6 @@ from app.models.ratings.ratings_singles import RatingsSingles
 
 album_request_base = "https://api.deezer.com/album"
 
-def _get_rating_model(entry_id):
-
-    if db.session.get(Albums, entry_id):
-        return RatingsAlbums
-
-    if db.session.get(Singles, entry_id):
-        return RatingsSingles
-
-    if db.session.get(Episodes, entry_id):
-        return RatingsEpisodes
-
-    return None
-
-
 class EntryService:
 
     # --------------------------------------------------------------------------------------
@@ -115,41 +101,3 @@ class EntryService:
         db.session.commit()
 
         return value.to_dict()
-
-    @staticmethod
-    def get_entry_rating(entry_id):
-        rating_model = _get_rating_model(entry_id)
-
-        if rating_model is None:
-            return None
-
-        distribution = {
-            1: 0,
-            2: 0,
-            3: 0,
-            4: 0,
-            5: 0
-        }
-        if rating_model == RatingsAlbums:
-            entry_column = RatingsAlbums.album_id
-
-        elif rating_model == RatingsSingles:
-            entry_column = RatingsSingles.single_id
-
-        elif rating_model == RatingsEpisodes:
-            entry_column = RatingsEpisodes.episode_id
-
-        else:
-            return None
-
-        results = (
-            db.session.query(rating_model.rating, func.count(rating_model.id))
-            .filter(entry_column == entry_id)
-            .group_by(rating_model.rating)
-            .all()
-        )
-        for rating, count in results:
-            distribution[rating] += count
-
-        return distribution
-
