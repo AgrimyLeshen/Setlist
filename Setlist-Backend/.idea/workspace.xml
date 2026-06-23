@@ -6,8 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="b5d51d07-348d-48aa-85cb-acd2c8aa90e7" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/app/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/app/__init__.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/requirements.txt" beforeDir="false" afterPath="$PROJECT_DIR$/requirements.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/Homepage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/Homepage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/MusicPage.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/MusicPage.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/MusicPageGalleryWidget.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/../Setlist-Frontend/setlist-frontend/src/MusicPageGalleryWidget.tsx" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,7 +18,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$/.." value="Frontend" />
+        <entry key="$PROJECT_DIR$/.." value="Last-Services" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/.." />
@@ -43,6 +44,7 @@
     "codeWithMe.voiceChat.enabledByDefault": "false",
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "git-widget-placeholder": "Development",
+    "git.auto.fetch.suggestion.counter": "1",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "C:/Users/User/Documents/SetList/Setlist-Backend",
     "node.js.detected.package.eslint": "true",
@@ -52,6 +54,11 @@
     "nodejs_package_manager_path": "npm",
     "to.speed.mode.migration.done": "true",
     "vue.rearranger.settings.migration": "true"
+  },
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "postgresql"
+    ]
   }
 }]]></component>
   <component name="RunManager">
@@ -81,6 +88,8 @@
       <updated>1780232143669</updated>
       <workItem from="1780232144928" duration="1683000" />
       <workItem from="1780310011967" duration="1370000" />
+      <workItem from="1782197723848" duration="203000" />
+      <workItem from="1782197939389" duration="3601000" />
     </task>
     <servers />
   </component>
@@ -98,7 +107,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="Development" />
+                        <option value="origin/Last-Services" />
                       </list>
                     </value>
                   </entry>

@@ -2,9 +2,11 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 type GalleryItem = {
-  src: string;
-  alt: string;
-  linkTo?: string;
+  id: number,
+  title: string;
+  type: string,
+  cover_medium: string,
+  genre: string
 };
 
 function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
@@ -33,8 +35,8 @@ function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryI
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-            <Link to={item.linkTo || '/'} className="w-full h-full">
-              <img className="w-[200px] h-[200px] object-cover object-center" src={item.src} alt={item.alt} />
+            <Link to={`/EntryPage/${item.id}`}>
+              <img className="w-[200px] h-[200px] object-cover object-center" src={item.cover_medium} alt={item.title} />
             </Link>
           </button>
         ))}
