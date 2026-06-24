@@ -41,7 +41,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
                   &lt;
                 </button>
                 <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                  <Link to={`/EntryPage/${item.id}`}>
+                  <Link to={`/EntryPage/${item.type}/${item.id}`}>
                     <img 
                       className="w-[200px] h-[200px] object-cover object-center"
                       src={item.cover_medium}
@@ -56,7 +56,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
             return (
               <>
                 <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                  <Link to={`/EntryPage/${item.id}`}>
+                  <Link to={`/EntryPage/${item.type}/${item.id}`}>
                     <img 
                       className="w-[200px] h-[200px] object-cover object-center"
                       src={item.cover_medium}
@@ -72,7 +72,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
         } else {
               return (
               <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-                <Link to={`/EntryPage/${item.id}`}>
+                <Link to={`/EntryPage/${item.type}/${item.id}`}>
                   <img
                     className="w-[200px] h-[200px] object-cover object-center"
                     src={item.cover_medium}

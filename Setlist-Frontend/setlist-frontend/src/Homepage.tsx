@@ -15,6 +15,7 @@ type Entry = {
 export default function Homepage() {
 
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [charts, setCharts] = useState<Entry[]>([])
 
   useEffect(() => {
     fetch("http://localhost:5000/api/base_dataset/fetch")
@@ -26,6 +27,17 @@ export default function Homepage() {
     .catch(console.error);
   }, []);
 
+  useEffect(() => {
+    fetch("http://localhost:5000/api/charts/get_all")
+    .then(response => response.json())
+    .then(data => {const values = Object.values(data) as Entry[];
+      const filteredCharts = values.filter(entry => entry.genre !== "Hörbücher");
+      setCharts(filteredCharts);
+    })
+    .catch(console.error);
+  }, []);
+
+
   const alternative = entries.filter(entry => entry.genre === "Alternative");
   const rock = entries.filter(entry => entry.genre === "Rock");
   const pop = entries.filter(entry => entry.genre === "Pop");
@@ -36,27 +48,17 @@ export default function Homepage() {
       <Header />
       <HeaderSpacer />
         <HomepageGalleryWidget
-          title="Discover music" 
+          title="Discover popular music" 
           items={entries}
         />
         <PageHeadline type={PageHeadlineType.TitleSubtitle} headlineText="Welcome to Setlist!" subtext="Discover your next favorite song!" />
 
         <HomepageGalleryWidget 
-          title="Rock" 
-          items={rock} 
+          title="Charts" 
+          items={charts} 
         />
-        <HomepageGalleryWidget 
-          title="Pop" 
-          items={pop} 
-        />
-        <HomepageGalleryWidget
-          title="Alternative / Punk" 
-          items={alternative}
-        />
-        <HomepageGalleryWidget
-          title="Hip Hop / Rap" 
-          items={hiphop}
-        />
+        //Popular lists
+        //popular comments
     </>
   );
 }

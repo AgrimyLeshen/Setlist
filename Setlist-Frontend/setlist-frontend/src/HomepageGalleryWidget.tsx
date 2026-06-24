@@ -35,7 +35,7 @@ function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryI
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-            <Link to={`/EntryPage/${item.id}`}>
+            <Link to={`/EntryPage/${item.type}/${item.id}`}>
               <img className="w-[200px] h-[200px] object-cover object-center" src={item.cover_medium} alt={item.title} />
             </Link>
           </button>

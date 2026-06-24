@@ -1,17 +1,28 @@
+import type { Entry } from "./types/entry";
 
 
-function EntryInfoDetails({ APIRoute }: { APIRoute: string }) {
+type EntryDetailsProps = {
+  entry: Entry;
+};
+
+function formatDuration(seconds: number) {
+  const minutes = Math.floor(seconds / 60);
+  const remainingSeconds = seconds % 60;
+
+  return `${minutes}:${remainingSeconds.toString().padStart(2, "0")}`;
+}
+
+function EntryInfoDetails({entry}: EntryDetailsProps) {
   return (
     <div className="space-y-8">
             <dl className="grid gap-y-4 gap-x-8">
               {[
-                ["API Route", `${APIRoute}`],
-                ["Artist", "Trivium"],
-                ["Genre", "Metal"],
-                ["Type", "EP"],
-                ["Length", "24:33"],
-                ["Release Date", "31.10.2025"],
-                ["Label", "idk wtf"],
+                ["Artist", `${entry.artist}`],
+                ["Genre", `${entry.genre}`],
+                ["Type", `${entry.type}`],
+                ["Length", formatDuration(entry.duration)],
+                ["Release Date", `${entry.release_date}`],
+                ["Label", `${entry.label}`],
               ].map(([label, value]) => (
                 <div key={label} className="flex items-center gap-4">
                   <dt className="min-w-[120px] text-sm font-medium text-slate-500">{label}:</dt>

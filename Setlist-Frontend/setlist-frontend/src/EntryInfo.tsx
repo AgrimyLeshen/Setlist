@@ -1,5 +1,11 @@
 ﻿import { useState } from "react";
 import EntryInfoDetails from "./EntryInfoDetails";
+import type { Entry } from "./types/entry";
+
+
+type EntryInfoProps = {
+    entry: Entry;
+}
 
 const tabs = [
   { id: "details", label: "Details" },
@@ -7,7 +13,8 @@ const tabs = [
   { id: "reviews", label: "Reviews" },
 ];
 
-function EntryInfo({ APIRoute }: { APIRoute: string }) {
+function EntryInfo({entry}: EntryInfoProps) {
+
   const [activeTab, setActiveTab] = useState("details");
 
   return (
@@ -47,7 +54,7 @@ function EntryInfo({ APIRoute }: { APIRoute: string }) {
 
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         {activeTab === "details" && (
-          <EntryInfoDetails APIRoute={APIRoute} />
+          <EntryInfoDetails entry={entry} />
         )}
 
         {activeTab === "tracks" && (
