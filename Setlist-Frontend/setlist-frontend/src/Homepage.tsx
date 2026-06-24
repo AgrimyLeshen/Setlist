@@ -57,8 +57,8 @@ export default function Homepage() {
           title="Charts" 
           items={charts} 
         />
-        //Popular lists
-        //popular comments
     </>
   );
 }
+//Popular lists
+//popular comments

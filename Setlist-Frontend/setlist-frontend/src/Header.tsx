@@ -13,7 +13,7 @@ function Header() {
       <div className="Header mb-8 flex flex-row h-[100px] w-771/1000 ">
         <div className="order-0 w-1/4 h-full items-center justify-center">
           <button className="w-full h-full">
-            <Link to="/" className="w-full h-full">
+            <Link to="/Homepage" className="w-full h-full">
               <img className="w-full h-full items-left justify-left" src="/Logo.png" alt="Logo" />
             </Link>
           </button>
@@ -22,7 +22,7 @@ function Header() {
         <div className="order-2 w-1/2 h-full flex">
 
           <HeaderButton text="Music" imageSrc="/MusicNote.svg" linkTo="/MusicPage" />
-          <HeaderButton text="Lists" imageSrc="/Notepad.svg" linkTo="/" />
+          <HeaderButton text="Lists" imageSrc="/Notepad.svg" linkTo="/Homepage" />
 
           <HeaderSearchbar />
           

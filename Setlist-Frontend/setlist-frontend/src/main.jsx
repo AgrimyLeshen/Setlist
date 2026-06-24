@@ -6,15 +6,19 @@ import './index.css'
 import MusicPage from './MusicPage.tsx'
 import Homepage from './Homepage.tsx'
 import EntryPage from './EntryPage.tsx'
+import LoginPage from './LoginPage.tsx'
+import RegisterPage from './RegisterPage.tsx'
 
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Homepage />} />
+        <Route path="/" element={<LoginPage />} />
+        <Route path='/Homepage' element={<Homepage />} />
         <Route path="/MusicPage" element={<MusicPage />} />
         <Route path="/EntryPage/:type/:id" element={<EntryPage />} />
+        <Route path='/RegisterPage' element={<RegisterPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

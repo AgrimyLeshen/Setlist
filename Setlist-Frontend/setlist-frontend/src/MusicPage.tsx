@@ -77,8 +77,7 @@ export default function MusicPage() {
           title= "Hip Hop/Rap"
           items= {hiphop}
         />
-        //jederzeit auf weitere Genres erweiterbar
     </>
   );
 }
-
+//jederzeit auf weitere Genres erweiterbar
