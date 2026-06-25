@@ -3,6 +3,7 @@ import Header from "./Header";
 import PageHeadline, { PageHeadlineType } from "./PageHeadline";
 import HeaderSpacer from "./HeaderSpacer";
 import { useEffect, useState } from "react";
+import Footer from "./Footer";
 
 type Entry = {
   id: number,
@@ -57,6 +58,7 @@ export default function Homepage() {
           title="Hip Hop / Rap" 
           items={hiphop}
         />
+        <Footer />
     </>
   );
 }
