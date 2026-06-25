@@ -26,7 +26,7 @@ function EntryPage() {
       <HeaderSpacer />
       <EntryHeadline pageID={id} />
       <EntryRatingWidget />
-      <EntryInfo APIRoute={`/api/entry/${id}`} />
+      <EntryInfo APIRoute={`/api/entry/album/${id}`} />
     </>
   );
 }
