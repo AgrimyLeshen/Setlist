@@ -1,8 +1,11 @@
 
 from flask import Blueprint, jsonify, request
+
+from app.services.comment_service import CommentService
 from app.services.entry_service import EntryService
 from app import login_required
 from app.services.interaction_service import InteractionService
+from app.services.statistics_service import StatisticsService
 
 entry = Blueprint('entry', __name__)
 
@@ -61,3 +64,48 @@ def rate_album(user, album_id):
     rating = data['rating']
     InteractionService.rate_entry(user, album_id, rating)
     return {'message': 'Album rated successfully'}, 200
+
+@entry.route('/<album_id>/statistics' , methods=['GET'])
+@login_required
+def get_album_statistics(user, album_id):
+    data = StatisticsService.get_entry_statistics(user, album_id)
+    return jsonify(data), 200
+
+@entry.route('/<album_id>/comments' , methods=['GET'])
+@login_required
+def get_all_comments(user, album_id):
+    data = CommentService.get_all_comments(user, album_id)
+    return jsonify(data), 200
+
+@entry.route('/comments/popular' , methods=['GET'])
+@login_required
+def get_popular_comments(user):
+    data = CommentService.get_most_liked_comments(user)
+    return jsonify(data), 200
+
+@entry.route('/<album_id>/comments' , methods=['POST'])
+@login_required
+def post_new_comment(user, album_id):
+    data = request.get_json()
+    text = data.get('text')
+    CommentService.post_new_comment(user, album_id, text)
+    return {'message': 'Comment added successfully'}, 201
+
+@entry.route('/<album_id>/comments/<comment_id>' , methods=['DELETE'])
+@login_required
+def delete_comment(user, album_id, comment_id):
+    CommentService.delete_comment(user, album_id, comment_id)
+    return {'message': 'Comment deleted successfully'}, 200
+
+@entry.route('/<album_id>/comments/<comment_id>/like' , methods=['PATCH'])
+@login_required
+def like_comment(user, album_id, comment_id):
+    CommentService.like_comment(user, album_id, comment_id)
+    return {'message': 'Comment liked successfully'}, 200
+
+@entry.route('/<album_id>/comments/<comment_id>/like' , methods=['DELETE'])
+@login_required
+def unlike_comment(user, album_id, comment_id):
+    CommentService.unlike_comment(user, album_id, comment_id)
+    return {'message': 'Comment unliked successfully'}, 200
+

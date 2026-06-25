@@ -1,12 +1,15 @@
 import requests
+from sqlalchemy import func
 
 from app.extensions import db
 from app.models.entries.albums import Albums
 from app.models.entries.episodes import Episodes
 from app.models.entries.singles import Singles
+from app.models.ratings.ratings_albums import RatingsAlbums
+from app.models.ratings.ratings_episodes import RatingsEpisodes
+from app.models.ratings.ratings_singles import RatingsSingles
 
 album_request_base = "https://api.deezer.com/album"
-
 
 class EntryService:
 

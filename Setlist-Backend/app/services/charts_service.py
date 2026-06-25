@@ -73,8 +73,6 @@ class ChartsService:
     @staticmethod
     def get_all_charts():
         charts = db.session.query(Charts).all()
-        print("CHARTS RAW:")
-        print([(c.id, c.entry_id, c.type) for c in charts])
         result = []
 
         for chart in charts:

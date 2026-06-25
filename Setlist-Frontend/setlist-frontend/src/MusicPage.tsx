@@ -7,8 +7,9 @@ import { useEffect, useState } from "react";
 type Entry = {
   id: number,
   title: string,
-  artist: string,
-  cover_medium: string
+  type: string,
+  cover_medium: string,
+  genre: string
 }
 
 export default function MusicPage() {
@@ -17,11 +18,12 @@ export default function MusicPage() {
 
   useEffect(() => {
     fetch("http://localhost:5000/api/base_dataset/fetch")
-      .then(response => response.json())
-      .then(data => {
-        setEntries(Object.values(data));
-      })
-      .catch(console.error)
+    .then(response => response.json())
+    .then(data => {const values = Object.values(data) as Entry[];
+      const filteredEntries = values.filter(entry => entry.genre !== "Hörbücher");
+      setEntries(filteredEntries);
+    })
+    .catch(console.error);
   }, []);
 
   return (

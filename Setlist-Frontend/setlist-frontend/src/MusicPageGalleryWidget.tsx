@@ -4,9 +4,9 @@ import { Link } from 'react-router-dom';
 type GalleryItem = {
   id: number,
   title: string,
-  artist: string,
-  cover_medium: string
-  
+  type: string,
+  cover_medium: string,
+  genre: string
 };
 
 export default function MusicPageGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {

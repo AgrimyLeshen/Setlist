@@ -9,8 +9,8 @@ class Lists(db.Model):
     __tablename__ = "lists"
     id: Mapped[int] = mapped_column(primary_key=True)
     creator_id: Mapped[int] = mapped_column(db.ForeignKey("users.id"), nullable=False)
-    # name
-    # description
+    name: Mapped[str] = mapped_column(db.String, nullable=False)
+    description: Mapped[str] = mapped_column(db.String, nullable=True)
     last_index: Mapped[int] = mapped_column(nullable=False, default=0)
 
     users = relationship("Users", back_populates="lists")
