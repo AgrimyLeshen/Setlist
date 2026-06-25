@@ -2,6 +2,7 @@ import HomepageGalleryWidget from "./HomepageGalleryWidget";
 import Header from "./Header";
 import PageHeadline, { PageHeadlineType } from "./PageHeadline";
 import HeaderSpacer from "./HeaderSpacer";
+import Footer from "./Footer";
 
 export default function Homepage() {
   return (
@@ -55,6 +56,7 @@ export default function Homepage() {
           { src: "https://i.scdn.co/image/ab67616d0000b27320508819fbd75f67bd1f9207", alt: "Gallery Item 9" }
         ]} />
       
+      <Footer />
     </>
   );
 }
