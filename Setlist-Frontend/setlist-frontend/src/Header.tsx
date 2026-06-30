@@ -14,7 +14,7 @@ function Header() {
         <div className="order-0 w-1/4 h-full items-center justify-center">
           <button className="w-full h-full">
             <Link to="/Homepage" className="w-full h-full">
-              <img className="w-full h-full items-left justify-left" src="/Logo.png" alt="Logo" />
+              <img className="w-full h-full items-left justify-left" src="/Header_logo.svg" alt="Logo" />
             </Link>
           </button>
         </div>

@@ -8,7 +8,7 @@ import Homepage from './Homepage.tsx'
 import EntryPage from './EntryPage.tsx'
 import LoginPage from './LoginPage.tsx'
 import RegisterPage from './RegisterPage.tsx'
-
+import ImpressumPage from './ImpressumPage.tsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,6 +19,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/MusicPage" element={<MusicPage />} />
         <Route path="/EntryPage/:type/:id" element={<EntryPage />} />
         <Route path='/RegisterPage' element={<RegisterPage />} />
+        <Route path= "/Impressum" element={<ImpressumPage />} />
       </Routes>
     </BrowserRouter>
   </StrictMode>,

@@ -54,7 +54,7 @@ function EntryPage() {
       <Header />
       <HeaderSpacer />
       <EntryHeadline entry={entry} />
-      <EntryRatingWidget />
+      <EntryRatingWidget entryId={id} entryType={type} />
       <EntryInfo entry={entry} />
     </>
   );

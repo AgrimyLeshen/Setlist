@@ -16,7 +16,7 @@ type EntryRatingWidgetProps = {
   averageRating?: number;
   ratingCount?: number;
   entryId: string;
-  entryType: string;
+  entryType?: string;
 };
 
 const defaultRatingCounts: RatingCounts = {
