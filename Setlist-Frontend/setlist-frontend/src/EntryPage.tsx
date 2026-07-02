@@ -6,6 +6,8 @@ import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import EntryRatingWidget from "./EntryRatingWidget";
 import type { Entry } from "./types/entry";
+import { EntryInteraction } from "./types/interaction";
+import { getToken } from "./auth/auth";
 
 
 function EntryPage() {
@@ -14,18 +16,30 @@ function EntryPage() {
   const { type } = useParams<{type: string}>();
 
   const [entry, setEntry] = useState<Entry | null>(null);
+  const [interaction, setInteraction] = useState<EntryInteraction | null>(null);
 
   console.log("id:", id);
   console.log("type:", type);
 
   useEffect(() => {
+
   console.log("useEffect", { id, type });
 
     if (!id || !type) return;
+
     fetch(`http://localhost:5000/api/entry/${type}/${id}`)
     .then(response => response.json())
     .then(data => {setEntry((data))})
     .catch(console.error)
+
+    fetch(`http://localhost:5000/api/entry/${id}/statistics`, {
+      headers: {
+        Authorization: `Bearer ${getToken()}`
+      }
+    })
+    .then(res => res.json())
+    .then(setInteraction);
+
   }, [id, type]);
 
 
@@ -54,7 +68,7 @@ function EntryPage() {
       <Header />
       <HeaderSpacer />
       <EntryHeadline entry={entry} />
-      <EntryRatingWidget entryId={id} entryType={type} />
+      <EntryRatingWidget entryId={id} entryType={type} interaction={interaction} setInteraction={setInteraction} />
       <EntryInfo entry={entry} />
     </>
   );

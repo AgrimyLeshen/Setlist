@@ -1,67 +1,71 @@
-import { useState } from "react";
-
 export enum MarkerType {
   Liked = "Liked",
   Listened = "Listened",
   Backlog = "Backlog",
-}
+};
 
-function EntryMarkerButton({ markerType }: { markerType: MarkerType }) {
-  const [isMarked, setIsMarked] = useState(false);
+type EntryMarkerButtonProps = {
+  markerType: MarkerType;
+  isMarked: boolean;
+  count: number;
+  onChange: (nextState: boolean) => void;
+};
+
+export const markerConfig = {
+  [MarkerType.Liked]: {
+    route: "like",
+    activeColor: "bg-red-500",
+    activeIcon: "/Heart_active.svg",
+    inactiveIcon: "/Heart_inactive.svg",
+    label: "Liked",
+  },
+  [MarkerType.Listened]: {
+    route: "listen",
+    activeColor: "bg-green-500",
+    activeIcon: "/Ear_active.svg",
+    inactiveIcon: "/Ear_inactive.svg",
+    label: "Listened",
+  },
+  [MarkerType.Backlog]: {
+    route: "backlog",
+    activeColor: "bg-blue-700",
+    activeIcon: "/Clock_active.svg",
+    inactiveIcon: "/Clock_inactive.svg",
+    label: "Backlog",
+  },
+} as const;
+
+function EntryMarkerButton({markerType,isMarked,count,onChange}: EntryMarkerButtonProps) {
+
+  const marker = markerConfig[markerType];
+
   return (
-    <div className="flex items-center justify-center">
-      {markerType === MarkerType.Liked && (
-      <div className="flex flex-col items-center justify-center">
-        <button 
-          className={`${isMarked ? "bg-red-400" : "bg-transparent border-2"} flex m-1 rounded-[50px] h-[100px] min-w-[100px] items-center justify-center text-5xl transition-colors duration-200 focus:outline-none text-slate-300 hover:text-slate-500`}
-          onClick={() => {
-            setIsMarked(!isMarked)}
-          //Information send to backend about the entry being marked as liked
+    <div className="flex flex-col items-center">
+      <button
+        onClick={() => onChange(!isMarked)}
+        className={`flex h-28 w-28 items-center justify-center rounded-full transition-all duration-200
+          ${
+            isMarked
+              ? `${marker.activeColor}`
+              : "bg-white border-2 border-gray-300"
           }
-        >
-          <img src={isMarked ? "/MusicNote.svg" : "/MusicNoteColored.svg"} alt="Liked" className={`flex h-[70px] w-[70px] justify-center items-center`} />
-        </button>
-        <div className="flex flex-row items-center justify-center gap-2">
-          <img src="/MusicNote.svg" alt="Liked" className="h-[20px] w-[20px]" />
-          {576/* Placeholder for the number of likes, this should be replaced with actual data from the backend */}
-        </div>
-      </div>
-    )}
-
-      {markerType === MarkerType.Listened && (
-      <div>
-        <button 
-          className={`${isMarked ? "bg-green-400" : "bg-transparent border-2"} flex m-1 rounded-[50px] h-[100px] min-w-[100px] items-center justify-center text-5xl transition-colors duration-200 focus:outline-none text-slate-300 hover:text-slate-500`}
-          onClick={() => {
-            setIsMarked(!isMarked)}
-          //Information send to backend about the entry being marked as listened
-        }
-        >
-        <img src={isMarked ? "/MusicNote.svg" : "/MusicNoteColored.svg"} alt="Listened" className={`flex h-[70px] w-[70px] justify-center items-center`} />
+        `}
+      >
+        <img
+          src={isMarked ? marker.activeIcon : marker.inactiveIcon}
+          alt={marker.label}
+          className="h-16 w-16"
+        />
       </button>
-      <div className="flex flex-row items-center justify-center gap-2">
-          <img src="/MusicNote.svg" alt="Liked" className="h-[20px] w-[20px]" />
-          {403/* Placeholder for the number of listens, this should be replaced with actual data from the backend */}
-        </div>
-    </div>
-    )}
-      {markerType === MarkerType.Backlog && (
-      <div>
-        <button 
-          className={`${isMarked ? "bg-blue-700" : "bg-transparent border-2"} flex m-1 rounded-[50px] h-[100px] min-w-[100px] items-center justify-center text-5xl transition-colors duration-200 focus:outline-none text-slate-300 hover:text-slate-500`}
-          onClick={() => {
-            setIsMarked(!isMarked)}
-          //Information send to backend about the entry being marked as backlog
-        }
-        >
-        <img src={isMarked ? "/MusicNote.svg" : "/MusicNoteColored.svg"} alt="Backlog" className={`flex h-[70px] w-[70px] justify-center items-center`} />
-        </button>
-        <div className="flex flex-row items-center justify-center gap-2">
-          <img src="/MusicNote.svg" alt="Liked" className="h-[20px] w-[20px]" />
-          {67/* Placeholder for the number of backlog items, this should be replaced with actual data from the backend */}
-        </div>
+
+      <div className="mt-3 flex items-center gap-2">
+        <img
+          src={marker.inactiveIcon}
+          alt=""
+          className="h-5 w-5"
+        />
+        <span>{count}</span>
       </div>
-    )}
     </div>
   );
 }

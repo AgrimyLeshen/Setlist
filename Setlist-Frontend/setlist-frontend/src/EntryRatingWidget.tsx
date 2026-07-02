@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import EntryMarkerWidget from "./EntryMarkerWidget";
 import { getToken } from "./auth/auth";
+import { EntryInteraction } from "./types/interaction";
+import EntryMarkerButton, { MarkerType } from "./EntryMarkerButton";
 
 
 type RatingCounts = {
@@ -12,11 +14,10 @@ type RatingCounts = {
 };
 
 type EntryRatingWidgetProps = {
-  ratingData?: RatingCounts;
-  averageRating?: number;
-  ratingCount?: number;
   entryId: string;
   entryType?: string;
+  interaction: EntryInteraction | null;
+  setInteraction: React.Dispatch<React.SetStateAction<EntryInteraction | null>>;
 };
 
 const defaultRatingCounts: RatingCounts = {
@@ -27,14 +28,20 @@ const defaultRatingCounts: RatingCounts = {
   5: 51,
 };
 
+function EntryRatingWidget({entryId, entryType, interaction, setInteraction}: EntryRatingWidgetProps) {
 
-
-function EntryRatingWidget({ratingData = defaultRatingCounts, averageRating, entryId, entryType}: EntryRatingWidgetProps) {
+  const rating = interaction?.ratings;
+  const ratingData = rating?.distribution ?? defaultRatingCounts
 
   const token = getToken();
   const isLoggedIn = !!token;
 
   const [selectedRating, setSelectedRating] = useState(0);
+
+  useEffect(() => {
+    setSelectedRating(interaction?.ratings.user_status ?? 0);
+  }, [interaction]);
+
   const [hoverRating, setHoverRating] = useState(0);
 
   const ratingKeys = [1, 2, 3, 4, 5] as const;
@@ -44,9 +51,9 @@ function EntryRatingWidget({ratingData = defaultRatingCounts, averageRating, ent
     if (!token) return;
 
     const res = await fetch(
-      `http://localhost:5000/api/entry/${entryType}/${entryId}/rating`,
+      `http://localhost:5000/api/entry/${entryId}/rate`,
       {
-        method: "POST",
+        method: "PATCH",
         headers: {
           "Content-Type": "application/json",
           Authorization: `Bearer ${token}`,
@@ -60,40 +67,47 @@ function EntryRatingWidget({ratingData = defaultRatingCounts, averageRating, ent
     }
   };
 
-  const handleClick = (starIndex: number) => {
+  const handleClick = async (starIndex: number) => {
     if (!isLoggedIn) {
       alert("You must be logged in to rate");
       return;
     }
 
     setSelectedRating(starIndex);
-    sendRating(starIndex);
+
+    await sendRating(starIndex);
+    const res = await fetch(`http://localhost:5000/api/entry/${entryId}/statistics`,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const data: EntryInteraction = await res.json();
+    setInteraction(data);
+
   };
 
   const computedAverage = useMemo(() => {
-    if (averageRating !== undefined) {
-      return averageRating;
-    }
+    if (!rating) return 0;
 
-    const total = Object.values(ratingData).reduce((sum, value) => sum + value, 0);
-    if (total === 0) {
-      return 0;
-    }
+    const total = rating.total;
+    if (total === 0) return 0;
 
-    const sum = Object.entries(ratingData).reduce(
+    const sum = Object.entries(rating.distribution).reduce(
       (acc, [key, value]) => acc + Number(key) * value,
       0
     );
 
     return sum / total;
-  }, [averageRating, ratingData]);
+  }, [rating]);
 
-  const maxCount = useMemo(
-    () => Math.max(...Object.values(ratingData), 1),
-    [ratingData]
-  );
+  const maxCount = useMemo(() => {
+    if (!rating) return 1;
+    return Math.max(...Object.values(rating.distribution), 1);
+  }, [rating]);
 
-  const displayRating = hoverRating || selectedRating || computedAverage;
+  const displayRating = hoverRating || selectedRating || rating?.user_status || computedAverage;
 
   const renderStar = (starIndex: number) => {
     const isActive = starIndex <= Math.floor(displayRating);
@@ -153,7 +167,12 @@ function EntryRatingWidget({ratingData = defaultRatingCounts, averageRating, ent
       </div>
       <hr className="my-6 border-slate-200" />
       <div className="py-5 flex items-center justify-center gap-6">
-        <EntryMarkerWidget />
+        <EntryMarkerWidget
+          interaction={interaction}
+          setInteraction={setInteraction}
+          entryId={entryId}
+          entryType={entryType}
+        />
       </div>
     </section>
   );

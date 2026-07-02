@@ -8,9 +8,11 @@ function ImpressumPage() {
     <>
       <Header />
       <HeaderSpacer />
-      <div className="min-h-screen flex flex-col bg-red-400 border-2 border-red-500 rounded-[50px] items-center justify-center">
-        <h1> [零] </h1>
-        <p>[This space intentionally left blank]</p>
+      <div className="min-h-screen flex flex-col border-2 bg-red-500 rounded-[50px] items-center justify-center text-white">
+        <h1 className="!text-white"> [零] </h1>
+        <p>THIS SPACE</p>
+        <p>INTENTIONALLY</p>
+        <p>LEFT BLANK.</p>
       </div>
       <Footer />
     </>
