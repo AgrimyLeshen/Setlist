@@ -12,19 +12,21 @@ type RatingCounts = {
 type EntryRatingWidgetProps = {
   ratingCounts?: RatingCounts;
   averageRating?: number;
+  threshold?: number;
 };
 
 const defaultRatingCounts: RatingCounts = {
-  1: 12,
-  2: 24,
-  3: 38,
-  4: 67,
-  5: 51,
+  1: 5,
+  2: 10,
+  3: 20,
+  4: 40,
+  5: 80,
 };
 
 function EntryRatingWidget({
   ratingCounts = defaultRatingCounts,
   averageRating,
+  threshold = 0.5,
 }: EntryRatingWidgetProps) {
   const [selectedRating, setSelectedRating] = useState(0);
   const [hoverRating, setHoverRating] = useState(0);
@@ -56,8 +58,16 @@ function EntryRatingWidget({
 
   const displayRating = hoverRating || selectedRating || computedAverage;
 
+  const getActiveCount = (value: number) => {
+    if (Number.isInteger(value)) return Math.floor(value);
+    const base = Math.floor(value);
+    return base + (value - base > threshold ? 1 : 0);
+  };
+
+  const activeCount = getActiveCount(displayRating);
+
   const renderStar = (starIndex: number) => {
-    const isActive = starIndex <= Math.floor(displayRating);
+    const isActive = starIndex <= activeCount;
 
     return (
       <button
@@ -116,6 +126,7 @@ function EntryRatingWidget({
       <div className="py-5 flex items-center justify-center gap-6">
         <EntryMarkerWidget />
       </div>
+      <hr className="my-6" ></hr>
     </section>
   );
 }

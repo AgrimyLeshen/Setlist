@@ -5,9 +5,11 @@ import HeaderButton from "./HeaderButton";
 import HeaderProfile from "./HeaderProfile";
 import HeaderSearchbar from "./HeaderSearchbar";
 
-function Header() {
-  
-  
+type HeaderProps = {
+  id?: string;
+};
+
+function Header({ id }: HeaderProps) {
   return (
     <div className="Header mb-8 flex flex-row h-[100px] h-max-[100px] w-screen justify-center fixed top-0 left-0 bg-white drop-shadow-lg z-50">
       <div className="Header mb-8 flex flex-row h-[100px] w-771/1000 ">
@@ -26,7 +28,7 @@ function Header() {
 
           <HeaderSearchbar />
           
-          <HeaderProfile imgSrc="https://preview.redd.it/chibi-and-memes-v0-663xcnz6rivf1.jpeg?width=640&crop=smart&auto=webp&s=3906b7e7b2517e00ff7f56ea170ef34e990e1d37" />
+          <HeaderProfile linkTo={`/UserPage/${id}`} imgSrc="https://preview.redd.it/chibi-and-memes-v0-663xcnz6rivf1.jpeg?width=640&crop=smart&auto=webp&s=3906b7e7b2517e00ff7f56ea170ef34e990e1d37" />
         </div>
       </div>
     </div>
