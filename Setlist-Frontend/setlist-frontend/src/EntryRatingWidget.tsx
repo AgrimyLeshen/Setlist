@@ -152,7 +152,7 @@ function EntryRatingWidget({ratingData = defaultRatingCounts, averageRating, ent
         </div>
       </div>
       <hr className="my-6 border-slate-200" />
-      <div className="flex items-center justify-center gap-6">
+      <div className="py-5 flex items-center justify-center gap-6">
         <EntryMarkerWidget />
       </div>
     </section>
