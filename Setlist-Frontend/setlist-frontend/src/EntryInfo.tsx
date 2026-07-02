@@ -86,30 +86,16 @@ function EntryInfo({entry}: EntryInfoProps) {
         )}
 
         {activeTab === "reviews" && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-semibold text-slate-900">Popular reviews</h2>
-              <button className="text-sm font-semibold text-slate-600 hover:text-slate-900">Show more &rarr;</button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[1, 2, 3, 4].map((review) => (
-                <article key={review} className="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-                  <p className="text-sm font-semibold text-slate-900">Review by Rbotnik_99</p>
-                  <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
-                    <span>★★★★☆</span>
-                    <span>•</span>
-                    <span>Metal</span>
-                  </div>
-                  <p className="mt-4 text-sm leading-6 text-slate-700">
-                    “One of the albums of all time. This release has amazing energy, huge riffs, and a production style that really stands out.”
-                  </p>
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    <span>1,456 likes</span>
-                  </div>
-                </article>
-              ))}
-            </div>
-          </div>
+          <EntryInfoReviews reviews={[
+            { id: 1, user: "Alice", userProfileImage: "/images/profiles/alice.jpg", rating: 5, genre: "Rock", content: "Absolutely loved this album! Every track is a masterpiece.", likes: 120 },
+            { id: 2, user: "Bob", userProfileImage: "/images/profiles/bob.jpg", rating: 4, genre: "Pop", content: "Great album with some standout tracks. A few songs could be better.", likes: 85 },
+            { id: 3, user: "Charlie", userProfileImage: "/images/profiles/charlie.jpg", rating: 3, genre: "Alternative", content: "It's an okay album. Some songs are good, but others feel a bit off.", likes: 45 }, 
+            { id: 4, user: "Diana", userProfileImage: "/images/profiles/diana.jpg", rating: 5, genre: "Hip Hop", content: "This album is fire! The beats and lyrsics are top-notch.", likes: 200 },
+            { id: 5, user: "Ethan", userProfileImage: "/images/profiles/ethan.jpg", rating: 2, genre: "Rock", content: "Not my cup of tea. I expected more from this artist.", likes: 30 },
+            { id: 6, user: "Fiona", userProfileImage: "/images/profiles/fiona.jpg", rating: 4, genre: "Pop", content: "Really enjoyed this album. Some tracks are catchy and fun.", likes: 90 },
+            { id: 7, user: "George", userProfileImage: "/images/profiles/george.jpg", rating: 1, genre: "Alternative", content: "I didn't like this album at all. It felt disjointed and uninspired.", likes: 10 },
+            { id: 8, user: "Hannah", userProfileImage: "/images/profiles/hannah.jpg", rating: 5, genre: "Hip Hop", content: "This is one of the best albums I've heard in a long time. Highly recommend!", likes: 150 },
+          ]} />
         )}
       </div>
     </section>
