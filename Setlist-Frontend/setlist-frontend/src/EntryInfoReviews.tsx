@@ -37,6 +37,21 @@ function EntryInfoReviews({ title, reviews, onToggleLike }: { title: string, rev
                   <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
                     <span>{ratingToStars(review.creator_rating)}</span>
                     <span>•</span>
+                    <img
+                      src={review.creator_listened ? "/CommentEar_active.svg" : "/Ear_inactive.svg"}
+                      className="w-4 h-4"
+                      alt="listened"
+                    />
+                    <img
+                      src={review.creator_liked ? "/CommentHeart_active.svg" : "/Heart_inactive.svg"}
+                      className="w-4 h-4"
+                      alt="liked"
+                    />
+                    <img
+                      src={review.creator_backlog ? "/CommentClock_active.svg" : "/Clock_inactive.svg"}
+                      className="w-4 h-4"
+                      alt="backlog"
+                    />
                   </div>
                   <p className="mt-4 text-sm leading-6 text-slate-700">
                     “{review.text}”
