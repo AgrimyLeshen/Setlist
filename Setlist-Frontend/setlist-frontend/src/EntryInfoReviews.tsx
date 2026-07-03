@@ -7,9 +7,9 @@ export type EntryReview = {
     user: string;
     userProfileImage: string;
     rating: number;
-    genre: string;
     content: string;
     likes: number;
+    liked?: boolean;
 }
 
 export function ratingToStars(rating: number): string {

@@ -4,8 +4,15 @@ import HeaderSpacer from "./HeaderSpacer";
 import UserGalleryWidget from "./UserGaleryWidget";
 import UserPageHeadline from "./UserPageHeadline";
 import UserRatingWidget from "./UserRatingWidget";
+import UserCommentsWidget from "./UserCommentWidget";
+import { useParams } from "react-router-dom";
+import { useState } from "react";
+import UserPageTabs from "./UserPageTabs";
+import NotImplementedInfo from "./NotImplementedInfo";
 
 function UserPage() {
+  const { id } = useParams<{ id: string }>();
+  const [activeTab, setActiveTab] = useState("profile");
   return (
     <>
       <Header />
@@ -17,10 +24,33 @@ function UserPage() {
         UserLists={456}
         UserFriends={789}
       />
-      <UserRatingWidget />
-      <UserGalleryWidget title="Entries" items={[]} />
-      {/* UserListWidget */}
-      {/* UserCommentsWidget */}
+      <UserPageTabs activeTab={activeTab} setActiveTab={setActiveTab} />
+    {activeTab === "profile" && (
+      <>
+        <UserRatingWidget />
+        <UserGalleryWidget title="Entries" items={[]} />
+        {/* UserListWidget */}
+        <UserCommentsWidget userID={id!} />
+      </>
+    )}
+    {activeTab === "activity" && (
+      <>
+        <NotImplementedInfo PageTitle="Activity" />
+      </>
+    )}
+    {activeTab === "friends" && (
+      <>
+        <NotImplementedInfo PageTitle="Friends" />
+      </>
+    )}{activeTab === "diary" && (
+      <>
+        <NotImplementedInfo PageTitle="Diary" />
+      </>
+    )}{activeTab === "statistics" && (
+      <>
+        <NotImplementedInfo PageTitle="Statistics" />
+      </>
+    )}
       <Footer />
     </>
   );

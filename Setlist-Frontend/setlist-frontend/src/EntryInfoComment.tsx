@@ -10,14 +10,12 @@ export function EntryInfoComment({ review }: { review: EntryReview }) {
           </div>
           <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
             <span>{ratingToStars(review.rating)}</span>
-            <span>•</span>
-            <span>{review.genre}</span>
           </div>
           <p className="mt-4 text-sm leading-6 text-slate-700">
             “{review.content}”
           </p>
           <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-          <EntryInfoReviewLikeButton reviewId={review.id} initialLikes={review.likes} />
+          <EntryInfoReviewLikeButton reviewId={review.id} initialLikes={review.likes} liked={review.liked} />
           </div>
         </article>
     );

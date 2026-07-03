@@ -1,23 +1,23 @@
 import { useState } from "react";
 
-function EntryInfoReviewLikeButton({ reviewId, initialLikes }: { reviewId: number; initialLikes: number }) {
+function EntryInfoReviewLikeButton({ reviewId, initialLikes, liked }: { reviewId: number; initialLikes: number; liked?: boolean }) {
     const [likes, setLikes] = useState(initialLikes);
-    const [liked, setLiked] = useState(false);
+    const [likedState, setLikedState] = useState(liked || false);
 
     return (
         <button
             onClick={() => {
-                if (!liked) {
+                if (!likedState) {
                     setLikes(likes + 1);
-                    setLiked(true);
+                    setLikedState(true);
                 }
-                else if (liked) {
+                else if (likedState) {
                     setLikes(likes - 1);
-                    setLiked(false);
+                    setLikedState(false);
                 }
             }}
             className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wide ${
-                liked ? "text-blue-600" : "text-slate-500"
+                likedState ? "text-blue-600" : "text-slate-500"
             }`}
         >
             <span><img src="/MusicNfote.svg" alt={`${liked ? "liked" : "like"}`} className="w-8 h-8" /></span>
