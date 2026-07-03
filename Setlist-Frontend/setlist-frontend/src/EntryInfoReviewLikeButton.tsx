@@ -1,27 +1,17 @@
 import { useState } from "react";
+import { getToken } from "./auth/auth";
 
-function EntryInfoReviewLikeButton({ reviewId, initialLikes }: { reviewId: number; initialLikes: number }) {
-    const [likes, setLikes] = useState(initialLikes);
-    const [liked, setLiked] = useState(false);
+function EntryInfoReviewLikeButton({ reviewId, likes, isLiked, onToggle }: { reviewId: number; likes: number; isLiked: boolean; onToggle: (next: boolean) => void; }) {
 
     return (
         <button
-            onClick={() => {
-                if (!liked) {
-                    setLikes(likes + 1);
-                    setLiked(true);
-                }
-                else if (liked) {
-                    setLikes(likes - 1);
-                    setLiked(false);
-                }
-            }}
+            onClick={() => onToggle(!isLiked)}
             className={`flex items-center gap-1 text-xs font-semibold uppercase tracking-wide ${
-                liked ? "text-blue-600" : "text-slate-500"
+                isLiked ? "text-blue-600" : "text-slate-500"
             }`}
         >
-            <span><img src="/MusicNfote.svg" alt={`${liked ? "liked" : "like"}`} className="w-8 h-8" /></span>
-            <span>({likes.toLocaleString()})</span>
+            <img src={isLiked ? "/Like_active.svg" : "/Heart_inactive.svg"} alt={`${isLiked ? "liked" : "like"}`} className="w-6 h-6" />
+            <span>{likes}</span>
         </button>
     );
 }

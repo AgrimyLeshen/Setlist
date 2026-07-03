@@ -8,6 +8,7 @@ import EntryRatingWidget from "./EntryRatingWidget";
 import type { Entry } from "./types/entry";
 import { EntryInteraction } from "./types/interaction";
 import { getToken } from "./auth/auth";
+import Footer from "./Footer";
 
 
 function EntryPage() {
@@ -70,6 +71,7 @@ function EntryPage() {
       <EntryHeadline entry={entry} />
       <EntryRatingWidget entryId={id} entryType={type} interaction={interaction} setInteraction={setInteraction} />
       <EntryInfo entry={entry} />
+      <Footer />
     </>
   );
 }

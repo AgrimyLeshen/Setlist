@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
+import Header from "./Header";
+import HeaderSpacer from "./HeaderSpacer";
+import Footer from "./Footer";
 
 export default function RegisterPage() {
     
@@ -31,29 +33,35 @@ export default function RegisterPage() {
   };
 
   return (
-    <div>
-      <h1>Register</h1>
+    <>
+      <Header />
+      <HeaderSpacer />
+      <div className="flex min-h-screen flex-col">
+        <div className="flex-1">
+          <h1>Register</h1>
+          <input
+            placeholder="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+          />
 
-      <input
-        placeholder="Username"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)}
-      />
+          <input
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
 
-      <input
-        placeholder="Email"
-        value={email}
-        onChange={(e) => setEmail(e.target.value)}
-      />
+          <input
+            placeholder="Password"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
 
-      <input
-        placeholder="Password"
-        type="password"
-        value={password}
-        onChange={(e) => setPassword(e.target.value)}
-      />
-
-      <button onClick={handleRegister}>Create Account</button>
-    </div>
+          <button onClick={handleRegister}>Create Account</button>
+        </div>
+        <Footer />
+      </div>
+    </>
   );
 }

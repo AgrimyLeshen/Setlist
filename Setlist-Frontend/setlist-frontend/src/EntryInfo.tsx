@@ -1,6 +1,8 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import EntryInfoDetails from "./EntryInfoDetails";
 import type { Entry } from "./types/entry";
+import EntryInfoReviews, { EntryReview } from "./EntryInfoReviews";
+import { getToken } from "./auth/auth";
 
 
 type EntryInfoProps = {
@@ -16,6 +18,62 @@ const tabs = [
 function EntryInfo({entry}: EntryInfoProps) {
 
   const [activeTab, setActiveTab] = useState("details");
+  const [reviews, setReviews] = useState<EntryReview[]>([]);
+
+  const id = entry.id
+
+  useEffect(() => {
+    if (!id) return;
+
+    fetch(`http://localhost:5000/api/entry/${id}/comments`, {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {console.log(data);
+        setReviews(data);
+      })
+    .catch(console.error);
+  }, [id]);
+
+  const newestReviews = [...reviews];
+  const popularReviews = useMemo(() => [...reviews].sort((a, b) => b.like_count - a.like_count),[reviews]);
+
+  const toggleLike = async (reviewId: number, nextState: boolean) => {
+
+    const token = getToken();
+
+    if (!token) return;
+
+    const method = nextState ? "PATCH" : "DELETE";
+
+    const res = await fetch(`http://localhost:5000/api/entry/${id}/comments/${reviewId}/like`,
+      {
+        method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!res.ok) {
+      console.error("Like request failed");
+      return;
+    }
+
+    setReviews(prev =>
+      prev.map(r =>
+        r.id === reviewId
+          ? {
+              ...r,
+              like_status: nextState,
+              like_count: r.like_count + (nextState ? 1 : -1),
+            }
+          : r
+      )
+    );
+  };
 
   return (
     <section className="w-full mx-auto px-4 py-10 sm:px-6 lg:px-8">
@@ -86,16 +144,18 @@ function EntryInfo({entry}: EntryInfoProps) {
         )}
 
         {activeTab === "reviews" && (
-          <EntryInfoReviews reviews={[
-            { id: 1, user: "Alice", userProfileImage: "/images/profiles/alice.jpg", rating: 5, genre: "Rock", content: "Absolutely loved this album! Every track is a masterpiece.", likes: 120 },
-            { id: 2, user: "Bob", userProfileImage: "/images/profiles/bob.jpg", rating: 4, genre: "Pop", content: "Great album with some standout tracks. A few songs could be better.", likes: 85 },
-            { id: 3, user: "Charlie", userProfileImage: "/images/profiles/charlie.jpg", rating: 3, genre: "Alternative", content: "It's an okay album. Some songs are good, but others feel a bit off.", likes: 45 }, 
-            { id: 4, user: "Diana", userProfileImage: "/images/profiles/diana.jpg", rating: 5, genre: "Hip Hop", content: "This album is fire! The beats and lyrsics are top-notch.", likes: 200 },
-            { id: 5, user: "Ethan", userProfileImage: "/images/profiles/ethan.jpg", rating: 2, genre: "Rock", content: "Not my cup of tea. I expected more from this artist.", likes: 30 },
-            { id: 6, user: "Fiona", userProfileImage: "/images/profiles/fiona.jpg", rating: 4, genre: "Pop", content: "Really enjoyed this album. Some tracks are catchy and fun.", likes: 90 },
-            { id: 7, user: "George", userProfileImage: "/images/profiles/george.jpg", rating: 1, genre: "Alternative", content: "I didn't like this album at all. It felt disjointed and uninspired.", likes: 10 },
-            { id: 8, user: "Hannah", userProfileImage: "/images/profiles/hannah.jpg", rating: 5, genre: "Hip Hop", content: "This is one of the best albums I've heard in a long time. Highly recommend!", likes: 150 },
-          ]} />
+          <div className="space-y-10">
+            <EntryInfoReviews
+              title="Popular Reviews"
+              reviews={popularReviews} 
+              onToggleLike={toggleLike}
+            />
+            <EntryInfoReviews
+              title="Newest Reviews"
+              reviews={newestReviews} 
+              onToggleLike={toggleLike}
+            />
+          </div>
         )}
       </div>
     </section>

@@ -1,3 +1,4 @@
+import Footer from "./Footer";
 import Header from "./Header";
 import HeaderSpacer from "./HeaderSpacer";
 import MusicPageGalleryWidget from "./MusicPageGalleryWidget";
@@ -77,6 +78,7 @@ export default function MusicPage() {
           title= "Hip Hop/Rap"
           items= {hiphop}
         />
+        <Footer />
     </>
   );
 }

@@ -2,7 +2,9 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { setToken } from "./auth/auth";
 import { Link } from "react-router-dom";
-
+import HeaderSpacer from "./HeaderSpacer";
+import Header from "./Header";
+import Footer from "./Footer";
 
 export default function LoginPage() {
 
@@ -52,52 +54,56 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex items-center justify-center min-h-screen">
-      <form
-        onSubmit={handleLogin}
-        className="w-[350px] p-6 border rounded-xl shadow-md flex flex-col gap-4"
-      >
-        <h1 className="text-2xl font-bold text-center">Login</h1>
-
-        {error && (
-          <div className="text-red-500 text-sm text-center">
-            {error}
-          </div>
-        )}
-
-        <input
-          className="border p-2 rounded"
-          type="email"
-          placeholder="Email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-
-        <input
-          className="border p-2 rounded"
-          type="password"
-          placeholder="Password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="bg-black text-white p-2 rounded disabled:opacity-50"
+    <>
+      <Header />
+      <HeaderSpacer />
+      <div className="flex items-center justify-center min-h-screen">
+        <form
+          onSubmit={handleLogin}
+          className="w-[350px] p-6 border rounded-xl shadow-md flex flex-col gap-4"
         >
-          {loading ? "Logging in..." : "Login"}
-        </button>
-        <div className="text-center text-sm text-gray-600 mt-4">
-            Don't have an account?{" "}
-            <Link to="/RegisterPage" className="text-blue-600 hover:underline">
-                Register here
-            </Link>
-        </div>
-      </form>
-    </div>
-    
+          <h1 className="text-2xl font-bold text-center">Login</h1>
+
+          {error && (
+            <div className="text-red-500 text-sm text-center">
+              {error}
+            </div>
+          )}
+
+          <input
+            className="border p-2 rounded"
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+
+          <input
+            className="border p-2 rounded"
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+
+          <button
+            type="submit"
+            disabled={loading}
+            className="bg-black text-white p-2 rounded disabled:opacity-50"
+          >
+            {loading ? "Logging in..." : "Login"}
+          </button>
+          <div className="text-center text-sm text-gray-600 mt-4">
+              Don't have an account?{" "}
+              <Link to="/RegisterPage" className="text-blue-600 hover:underline">
+                  Register here
+              </Link>
+          </div>
+        </form>
+      </div>
+      <Footer />
+    </>
   );
 }
