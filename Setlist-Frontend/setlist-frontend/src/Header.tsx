@@ -25,7 +25,7 @@ function Header() {
         <div className="order-2 w-1/2 h-full flex">
 
           <HeaderButton text="Music" imageSrc="/MusicNote.svg" linkTo="/MusicPage" />
-          <HeaderButton text="Lists" imageSrc="/Notepad.svg" linkTo="/Homepage" />
+          <HeaderButton text="Lists" imageSrc="/Notepad.svg" linkTo="/ListPage" />
 
           <HeaderSearchbar />
           

@@ -40,7 +40,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
                 <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-20" key={index}>
                   &lt;
                 </button>
-                <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
+                <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg hover:scale-[1.02] transition" key={index}>
                   <Link to={`/EntryPage/${item.type}/${item.id}`}>
                     <img 
                       className="w-[200px] h-[200px] object-cover object-center"
@@ -55,7 +55,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
             index--;
             return (
               <>
-                <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
+                <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg hover:scale-[1.02] transition" key={index}>
                   <Link to={`/EntryPage/${item.type}/${item.id}`}>
                     <img 
                       className="w-[200px] h-[200px] object-cover object-center"
@@ -71,7 +71,7 @@ export default function MusicPageGalleryWidget({ title, items}: { title: string;
             );
         } else {
               return (
-              <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
+              <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg hover:scale-[1.02] transition" key={index}>
                 <Link to={`/EntryPage/${item.type}/${item.id}`}>
                   <img
                     className="w-[200px] h-[200px] object-cover object-center"

@@ -4,6 +4,8 @@ import PageHeadline, { PageHeadlineType } from "./PageHeadline";
 import HeaderSpacer from "./HeaderSpacer";
 import { useEffect, useState } from "react";
 import Footer from "./Footer";
+import ListGalleryWidget from "./ListGalleryWidget";
+import { getToken } from "./auth/auth";
 
 type Entry = {
   id: number,
@@ -13,10 +15,22 @@ type Entry = {
   genre: string
 }
 
+type List = {
+  id: number;
+  name: string;
+  creator: string;
+  creator_pfp: string | null;
+  like_count: number;
+  like_status: boolean;
+  preview_covers: string[];
+};
+
 export default function Homepage() {
 
   const [entries, setEntries] = useState<Entry[]>([]);
   const [charts, setCharts] = useState<Entry[]>([])
+  const [popularLists, setPopularLists] = useState<List[]>([])
+  const [newestLists, setNewestLists] = useState<List[]>([])
 
   useEffect(() => {
     fetch("http://localhost:5000/api/base_dataset/fetch")
@@ -38,11 +52,29 @@ export default function Homepage() {
     .catch(console.error);
   }, []);
 
+  useEffect(() => {
+    fetch("http://localhost:5000/api/list/popular", {
+      headers: {
+              Authorization: `Bearer ${getToken()}`
+      }
+    })
+    .then(response => response.json())
+    .then(data => {setPopularLists((data))})
+    .catch(console.error)
 
-  const alternative = entries.filter(entry => entry.genre === "Alternative");
-  const rock = entries.filter(entry => entry.genre === "Rock");
-  const pop = entries.filter(entry => entry.genre === "Pop");
-  const hiphop = entries.filter(entry => entry.genre == "Rap/Hip Hop")
+  }, []);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/list/newest", {
+      headers: {
+              Authorization: `Bearer ${getToken()}`
+      }
+    })
+    .then(response => response.json())
+    .then(data => {setNewestLists((data))})
+    .catch(console.error)
+
+  }, []);
 
   return (
     <>
@@ -58,9 +90,16 @@ export default function Homepage() {
           title="Charts" 
           items={charts} 
         />
+        <ListGalleryWidget 
+          title="Popular lists"
+          items={popularLists}
+        />
+        <ListGalleryWidget 
+          title="New lists"
+          items={newestLists}
+        />
         <Footer />
     </>
   );
 }
-//Popular lists
 //popular comments
