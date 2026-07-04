@@ -1,6 +1,7 @@
 ﻿import { useState } from "react";
 import EntryInfoDetails from "./EntryInfoDetails";
 import EntryInfoReviews from "./EntryInfoReviews";
+import CommentCreateButton from "./CommentCreateButton";
 
 const tabs = [
   { id: "details", label: "Details" },
@@ -80,16 +81,19 @@ function EntryInfo({ APIRoute }: { APIRoute: string }) {
         )}
 
         {activeTab === "reviews" && (
-          <EntryInfoReviews reviews={[
-            { id: 1, user: "Alice", userProfileImage: "/images/profiles/alice.jpg", rating: 5, content: "Absolutely loved this album! Every track is a masterpiece.", likes: 120, liked: true },
-            { id: 2, user: "Bob", userProfileImage: "/images/profiles/bob.jpg", rating: 4, content: "Great album with some standout tracks. A few songs could be better.", likes: 85, liked: false },
-            { id: 3, user: "Charlie", userProfileImage: "/images/profiles/charlie.jpg", rating: 3, content: "It's an okay album. Some songs are good, but others feel a bit off.", likes: 45, liked: false },
-            { id: 4, user: "Diana", userProfileImage: "/images/profiles/diana.jpg", rating: 5, content: "This album is fire! The beats and lyrsics are top-notch.", likes: 200, liked: true },
-            { id: 5, user: "Ethan", userProfileImage: "/images/profiles/ethan.jpg", rating: 2, content: "Not my cup of tea. I expected more from this artist.", likes: 30, liked: false },
-            { id: 6, user: "Fiona", userProfileImage: "/images/profiles/fiona.jpg", rating: 4, content: "Really enjoyed this album. Some tracks are catchy and fun.", likes: 90, liked: true },
-            { id: 7, user: "George", userProfileImage: "/images/profiles/george.jpg", rating: 1, content: "I didn't like this album at all. It felt disjointed and uninspired.", likes: 10, liked: false },
-            { id: 8, user: "Hannah", userProfileImage: "/images/profiles/hannah.jpg", rating: 5, content: "This is one of the best albums I've heard in a long time. Highly recommend!", likes: 150, liked: true },
-          ]} />
+          <>
+            <CommentCreateButton />
+            <EntryInfoReviews reviews={[
+              { id: 1, user: "Alice", userProfileImage: "/images/profiles/alice.jpg", rating: 5, content: "Absolutely loved this album! Every track is a masterpiece.", likes: 120, liked: true },
+              { id: 2, user: "Bob", userProfileImage: "/images/profiles/bob.jpg", rating: 4, content: "Great album with some standout tracks. A few songs could be better.", likes: 85, liked: false },
+              { id: 3, user: "Charlie", userProfileImage: "/images/profiles/charlie.jpg", rating: 3, content: "It's an okay album. Some songs are good, but others feel a bit off.", likes: 45, liked: false },
+              { id: 4, user: "Diana", userProfileImage: "/images/profiles/diana.jpg", rating: 5, content: "This album is fire! The beats and lyrsics are top-notch.", likes: 200, liked: true },
+              { id: 5, user: "Ethan", userProfileImage: "/images/profiles/ethan.jpg", rating: 2, content: "Not my cup of tea. I expected more from this artist.", likes: 30, liked: false },
+              { id: 6, user: "Fiona", userProfileImage: "/images/profiles/fiona.jpg", rating: 4, content: "Really enjoyed this album. Some tracks are catchy and fun.", likes: 90, liked: true },
+              { id: 7, user: "George", userProfileImage: "/images/profiles/george.jpg", rating: 1, content: "I didn't like this album at all. It felt disjointed and uninspired.", likes: 10, liked: false },
+              { id: 8, user: "Hannah", userProfileImage: "/images/profiles/hannah.jpg", rating: 5, content: "This is one of the best albums I've heard in a long time. Highly recommend!", likes: 150, liked: true },
+            ]} />
+          </>
         )}
       </div>
     </section>
