@@ -26,7 +26,7 @@ export default function RegisterPage() {
 
     //navigate to login page
     if (res.ok) {
-      navigate("/");
+      navigate("/Login");
     } else {
       alert(data.message);
     }

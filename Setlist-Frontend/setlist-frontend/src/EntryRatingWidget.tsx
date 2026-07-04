@@ -18,6 +18,7 @@ type EntryRatingWidgetProps = {
   entryType?: string;
   interaction: EntryInteraction | null;
   setInteraction: React.Dispatch<React.SetStateAction<EntryInteraction | null>>;
+  threshold: number;
 };
 
 const defaultRatingCounts: RatingCounts = {
@@ -28,7 +29,7 @@ const defaultRatingCounts: RatingCounts = {
   5: 80,
 };
 
-function EntryRatingWidget({entryId, entryType, interaction, setInteraction}: EntryRatingWidgetProps) {
+function EntryRatingWidget({entryId, entryType, interaction, setInteraction, threshold = 0.5}: EntryRatingWidgetProps) {
 
   const rating = interaction?.ratings;
   const ratingData = rating?.distribution ?? defaultRatingCounts

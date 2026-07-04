@@ -9,7 +9,8 @@ type GalleryItem = {
   genre: string
 };
 
-    function UserGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
+function UserGalleryWidget({ title, items}: { title: string; items: GalleryItem[]}) {
+  
   const [currentIndex, setCurrentIndex] = useState(0);
   const itemsPerPage = 5;
   const displayedItems = items.slice(currentIndex, currentIndex + itemsPerPage);
@@ -27,6 +28,7 @@ type GalleryItem = {
       <hr className="my-6" />
       <div className="flex items-center justify-between mb-4">
          <h2 className="text-left font-black px-5">{title}</h2>
+         <button className='text-right text-[24px] text-black hover:text-gray-700'>Show More &gt;</button>
       </div>
       <div className='mt-8 py-4 mb-8 mx-24 bg-neutral-300 rounded-[20px] flex justify-center'>
         <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
@@ -34,7 +36,7 @@ type GalleryItem = {
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-            <Link to={`/EntryPage/${item.id}`}>
+            <Link to={`/EntryPage/${item.type}/${item.id}`}>
               <img className="w-[200px] h-[200px] object-cover object-center" src={item.cover_medium} alt={item.title} />
             </Link>
           </button>

@@ -48,10 +48,8 @@ function EntryMarkerWidget({interaction, entryId, entryType, setInteraction}: Pr
 
   const current = updated[key];
 
-  // toggle user state
   current.user_status = nextState;
 
-  // counter korrekt anpassen
   current.total += nextState ? 1 : -1;
 
   return updated;

@@ -1,5 +1,5 @@
 type UserPageHeadlineProps = {
-  UserName: string;
+  UserName?: string;
   UserProfileImage?: string;
   UserEntriesRated?: number;
   UserLists?: number;
@@ -10,8 +10,8 @@ function UserPageHeadline({ UserName, UserProfileImage, UserEntriesRated, UserLi
     return (
       <>
         <div className="UserHeadline h-[350px] mb-8 flex flex-row justify-center align-center">    
-          <div className="order-0 flex w-3/11 h-full bg-gray-200 align-center justify-center">
-            <img className="mx-auto" src="/MusicNote.svg" alt="Music Note" />
+          <div className="order-0 flex w-3/11 h-full align-center justify-center">
+            <img className="mx-auto" src="/deco_l.png" alt="Music Note" />
           </div> 
           <div className="order-1 w-5/11 h-full flex flex-col items-center justify-center">
             <img className="h-[200px] w-[200px] rounded-full mx-auto" src={UserProfileImage || "https://preview.redd.it/chibi-and-memes-v0-663xcnz6rivf1.jpeg?width=640&crop=smart&auto=webp&s=3906b7e7b2517e00ff7f56ea170ef34e990e1d37"} alt="User Profile" />
@@ -22,8 +22,8 @@ function UserPageHeadline({ UserName, UserProfileImage, UserEntriesRated, UserLi
               <span className="text-lg font-semibold text-slate-700"><span className="font-bold text-black">{UserFriends}</span><span> Friends </span></span>
             </div>        
           </div>
-          <div className="order-2 flex w-3/11  bg-gray-200 align-center justify-center">
-            <img className="mx-auto" src="/MusicNote.svg" alt="Music Note" />
+          <div className="order-2 flex w-3/11 align-center justify-center">
+            <img className="mx-auto" src="/deco_r.png" alt="Music Note" />
           </div>
         </div>
         <hr/>

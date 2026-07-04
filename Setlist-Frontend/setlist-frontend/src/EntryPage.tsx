@@ -24,7 +24,7 @@ function EntryPage() {
 
   useEffect(() => {
 
-  console.log("useEffect", { id, type });
+    console.log("useEffect", { id, type });
 
     if (!id || !type) return;
 
@@ -69,7 +69,7 @@ function EntryPage() {
       <Header />
       <HeaderSpacer />
       <EntryHeadline entry={entry} />
-      <EntryRatingWidget entryId={id} entryType={type} interaction={interaction} setInteraction={setInteraction} />
+      <EntryRatingWidget entryId={id} entryType={type} interaction={interaction} setInteraction={setInteraction} threshold={0.5} />
       <EntryInfo entry={entry} />
       <Footer />
     </>

@@ -5,8 +5,12 @@ import { Link } from "react-router-dom";
 import HeaderSpacer from "./HeaderSpacer";
 import Header from "./Header";
 import Footer from "./Footer";
+import { useAuth } from "./auth/AuthContext";
+import { apiFetch } from "./api/clients";
 
 export default function LoginPage() {
+
+  const {refreshUser} = useAuth();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -42,9 +46,13 @@ export default function LoginPage() {
       }
 
       setToken(data.token);
+      console.log(data.token);
 
+      await refreshUser();
+      console.log("Current user:", await apiFetch("/api/user/me"));
+      
       //navigate to the Homepage after login
-      navigate("/Homepage");
+      navigate("/");
     } catch (err) {
       setError("Server error. Please try again.");
       console.error(err);
@@ -97,7 +105,7 @@ export default function LoginPage() {
           </button>
           <div className="text-center text-sm text-gray-600 mt-4">
               Don't have an account?{" "}
-              <Link to="/RegisterPage" className="text-blue-600 hover:underline">
+              <Link to="/Register" className="text-blue-600 hover:underline">
                   Register here
               </Link>
           </div>
