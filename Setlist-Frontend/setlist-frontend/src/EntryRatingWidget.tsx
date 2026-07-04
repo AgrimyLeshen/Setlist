@@ -21,11 +21,11 @@ type EntryRatingWidgetProps = {
 };
 
 const defaultRatingCounts: RatingCounts = {
-  1: 12,
-  2: 24,
-  3: 38,
-  4: 67,
-  5: 51,
+  1: 5,
+  2: 10,
+  3: 20,
+  4: 40,
+  5: 80,
 };
 
 function EntryRatingWidget({entryId, entryType, interaction, setInteraction}: EntryRatingWidgetProps) {
@@ -109,8 +109,16 @@ function EntryRatingWidget({entryId, entryType, interaction, setInteraction}: En
 
   const displayRating = hoverRating || selectedRating || rating?.user_status || computedAverage;
 
+  const getActiveCount = (value: number) => {
+    if (Number.isInteger(value)) return Math.floor(value);
+    const base = Math.floor(value);
+    return base + (value - base > threshold ? 1 : 0);
+  };
+
+  const activeCount = getActiveCount(displayRating);
+
   const renderStar = (starIndex: number) => {
-    const isActive = starIndex <= Math.floor(displayRating);
+    const isActive = starIndex <= activeCount;
 
     return (
       <button
@@ -174,6 +182,7 @@ function EntryRatingWidget({entryId, entryType, interaction, setInteraction}: En
           entryType={entryType}
         />
       </div>
+      <hr className="my-6" ></hr>
     </section>
   );
 }

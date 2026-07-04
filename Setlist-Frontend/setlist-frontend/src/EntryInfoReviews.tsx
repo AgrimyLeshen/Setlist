@@ -1,3 +1,4 @@
+import { EntryInfoComment } from "./EntryInfoComment";
 import EntryInfoReviewLikeButton from "./EntryInfoReviewLikeButton";
 
 
@@ -14,7 +15,7 @@ export type EntryReview = {
     text: string;
 }
 
-function ratingToStars(rating: number): string {
+export function ratingToStars(rating: number): string {
     const fullStars = "★".repeat(rating);
     const emptyStars = "☆".repeat(5 - rating);
     return fullStars + emptyStars;
