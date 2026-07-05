@@ -32,6 +32,17 @@ def _user_has(model, user, entry_field, entry_id):
         is not None
     )
 
+def _user_has_id(model, user_id, entry_field, entry_id):
+    return (
+        db.session.query(model.id)
+        .filter(
+            model.user_id == user_id,
+            entry_field == entry_id
+        )
+        .first()
+        is not None
+    )
+
 def _count(model, entry_field, entry_id):
     return (
         db.session.query(model)
@@ -197,7 +208,7 @@ class StatisticsService:
         )
         return {
             "rating": rating[0] if rating else None,
-            "liked": _user_has(like_model, user_id, like_col, entry_id),
-            "listened": _user_has(listen_model, user_id, listen_col, entry_id),
-            "backlog": _user_has(backlog_model, user_id, backlog_col, entry_id),
+            "liked": _user_has_id(like_model, user_id, like_col, entry_id),
+            "listened": _user_has_id(listen_model, user_id, listen_col, entry_id),
+            "backlog": _user_has_id(backlog_model, user_id, backlog_col, entry_id),
         }

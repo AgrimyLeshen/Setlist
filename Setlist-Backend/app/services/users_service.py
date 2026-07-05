@@ -51,6 +51,9 @@ class UsersService:
 
     @staticmethod
     def get_all_lists(user: Users):
+        if user is None:
+            return []
+        
         lists = db.session.query(Lists).where(Lists.creator_id == user.id).order_by(Lists.name).all()
 
         results = []
@@ -79,7 +82,7 @@ class UsersService:
         return results
 
     @staticmethod
-    def get_all_liked_entries(user: Users, page: int = 1):
+    def get_all_liked_entries(user: Users):
 
         liked_albums: list = db.session.query(LikedAlbums).where(LikedAlbums.user_id == user.id)
         liked_singles: list = db.session.query(LikedSingles).where(LikedSingles.user_id == user.id)
@@ -108,7 +111,7 @@ class UsersService:
 
             returnable_data.append(entry.to_dict())
 
-        return returnable_data[(page-1) * 50: page * 50]
+        return returnable_data
 
     def get_all_listened_entries(user: Users, page: int = 1):
 
@@ -139,9 +142,9 @@ class UsersService:
 
             returnable_data.append(entry.to_dict())
 
-        return returnable_data[(page - 1) * 50: page * 50]
+        return returnable_data
 
-    def get_all_backlogs_entries(user: Users, page: int = 1):
+    def get_all_backlogs_entries(user: Users):
 
         album_backlogs: list = db.session.query(BacklogsAlbums).where(BacklogsAlbums.user_id == user.id)
         single_backlogs: list = db.session.query(BacklogsSingles).where(BacklogsSingles.user_id == user.id)
@@ -170,9 +173,9 @@ class UsersService:
 
             returnable_data.append(entry.to_dict())
 
-        return returnable_data[(page - 1) * 50: page * 50]
+        return returnable_data
 
-    def get_all_rated_entries(user: Users, page: int = 1):
+    def get_all_rated_entries(user: Users):
 
         rated_albums: list = db.session.query(RatingsAlbums).where(RatingsAlbums.user_id == user.id)
         rated_singles: list = db.session.query(RatingsSingles).where(RatingsSingles.user_id == user.id)
@@ -203,7 +206,7 @@ class UsersService:
                 "user_status": StatisticsService.get_user_entry_status(user.id, entry.id)
             })
 
-        return returnable_data[(page - 1) * 50: page * 50]
+        return returnable_data
 
     @staticmethod
     def get_user_rating(user):
@@ -241,24 +244,25 @@ class UsersService:
 
         results = []
 
-        for list in liked_lists:
-            entry = None
-            if isinstance(list, LikedLists):
-                entry = db.session.get(Lists, list.list_id)
-            else:
+        for like in liked_lists:
+            entry = db.session.get(Lists, like.list_id)
+            if not entry:
                 continue
 
             creator = db.session.get(Users, entry.creator_id)
-            creator_name = creator.name
-            creator_pfp = creator.profile_picture
+
+            like_count = db.session.query(LikedLists).filter(LikedLists.list_id == entry.id).count()
+            liked_by_user = db.session.query(LikedLists).filter(LikedLists.list_id == entry.id, LikedLists.user_id == user.id).first() is not None
 
             results.append({
                 "id": entry.id,
                 "name": entry.name,
                 "description": entry.description,
-                "creator": creator_name,
-                "creator_pfp": creator_pfp,
-                "preview_covers": ListService.get_preview_covers(entry)
+                "creator": creator.name,
+                "creator_pfp": creator.profile_picture,
+                "preview_covers": ListService.get_preview_covers(entry),
+                "like_count": like_count,
+                "like_status": liked_by_user
             })
         return results
 

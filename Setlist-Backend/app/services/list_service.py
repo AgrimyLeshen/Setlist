@@ -168,8 +168,20 @@ class ListService:
         )
         db.session.add(new_list)
         db.session.commit()
+        db.session.refresh(new_list)
 
-        return new_list
+        creator = db.session.get(Users, new_list.creator_id)
+
+        return {
+            "id": new_list.id,
+            "name": new_list.name,
+            "description": new_list.description,
+            "creator": creator.name,
+            "creator_pfp": creator.profile_picture,
+            "like_count": 0,
+            "like_status": False,
+            "preview_covers": []
+        }
 
     @staticmethod
     def delete_list(user, list_id):
@@ -278,18 +290,19 @@ class ListService:
 
         results = sorted(results, key=lambda x: x["rank"], reverse=True)
 
-        for item in results:
-            item.pop("rank")
 
-        paginated_results = results[(page - 1) * 50 : page * 50]
+
 
         return {
-            "id": list_.id,
-            "name": list_.name,
-            "description": list_.description,
-            "creator": creator_name,
-            "creator_pfp": creator_pfp,
-            "content": paginated_results
+            "list": {
+                "id": list_.id,
+                "name": list_.name,
+                "description": list_.description,
+                "creator": creator_name,
+                "creator_pfp": creator_pfp,
+                "preview_covers": ListService.get_preview_covers(list_)
+            },
+            "content": results
         }
 
     @staticmethod

@@ -164,13 +164,26 @@ def _get_comment_list(user, list_id):
 # -------------------------------------------------------------------------------------
 
 def _comment_album(user, entry_id, content):
-    if content is not None:
-        new_entry = AlbumComments(album_id=entry_id, creator_id=user.id, text=content)
-        db.session.add(new_entry)
-    else:
-        return {'Missing content for Comment'}
+    if content is None:
+        return None
 
+    new_entry = AlbumComments(album_id=entry_id, creator_id=user.id, text=content)
+
+    db.session.add(new_entry)
     db.session.commit()
+    db.session.refresh(new_entry)
+
+    creator = db.session.get(Users, user.id)
+    like_count = 0
+
+    return {
+        "id": new_entry.id,
+        "text": new_entry.text,
+        "creator": creator.name,
+        "creator_pfp": creator.profile_picture,
+        "like_count": like_count,
+        "like_status": False
+    }
 
 def _comment_single(user, entry_id, content):
     if content is not None:
@@ -428,22 +441,21 @@ class CommentService:
     def post_new_comment(user, entry_id, content):
         entry_data = db.session.get(Albums, entry_id)
         if entry_data is not None:
-            _comment_album(user, entry_id, content)
-            return
+            return _comment_album(user, entry_id, content)
 
         entry_data = db.session.get(Singles, entry_id)
         if entry_data is not None:
-            _comment_single(user, entry_id, content)
-            return
+            return _comment_single(user, entry_id, content)
 
         entry_data = db.session.get(Episodes, entry_id)
         if entry_data is not None:
-            _comment_episode(user, entry_id, content)
-            return
+            return _comment_episode(user, entry_id, content)
 
         entry_data = db.session.get(Lists, entry_id)
         if entry_data is not None:
-            _comment_list(user, entry_id, content)
+            return _comment_list(user, entry_id, content)
+
+        return None
 
     @staticmethod
     def delete_comment(user, entry_id, comment_id):

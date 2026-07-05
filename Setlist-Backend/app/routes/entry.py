@@ -88,8 +88,8 @@ def get_popular_comments(user):
 def post_new_comment(user, album_id):
     data = request.get_json()
     text = data.get('text')
-    CommentService.post_new_comment(user, album_id, text)
-    return {'message': 'Comment added successfully'}, 201
+    comment = CommentService.post_new_comment(user, album_id, text)
+    return jsonify({'message': 'Comment added successfully', 'comment': comment}), 201
 
 @entry.route('/<album_id>/comments/<comment_id>' , methods=['DELETE'])
 @login_required

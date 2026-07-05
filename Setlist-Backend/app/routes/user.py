@@ -1,6 +1,6 @@
 from flask import Blueprint, request, current_app, jsonify
 
-from app import db, login_required
+from app import db, login_required, optional_login
 from app.models.listened_to.listened_to_singles import ListenedToSingles
 from app.models.users import Users
 from app.services.users_service import UsersService
@@ -61,7 +61,7 @@ def get_user_info(user):
     return jsonify(data)
 
 @user.route('/me/lists', methods=['GET'])
-@login_required
+@optional_login
 def get_all_lists(user):
     data = UsersService.get_all_lists(user)
     return jsonify(data)
@@ -69,29 +69,25 @@ def get_all_lists(user):
 @user.route('/me/like' , methods=['GET'])
 @login_required
 def get_all_liked(user):
-    page = request.args.get('page', 1, type=int)
-    data = UsersService.get_all_liked_entries(user, page)
+    data = UsersService.get_all_liked_entries(user)
     return jsonify(data)
 
 @user.route('/me/listen' , methods=['GET'])
 @login_required
 def get_all_listened(user):
-    page = request.args.get('page', 1, type=int)
-    data = UsersService.get_all_listened_entries(user, page)
+    data = UsersService.get_all_listened_entries(user)
     return jsonify(data)
 
 @user.route('/me/backlogs' , methods=['GET'])
 @login_required
 def get_all_backlogs(user):
-    page = request.args.get('page', 1, type=int)
-    data = UsersService.get_all_backlogs_entries(user, page)
+    data = UsersService.get_all_backlogs_entries(user)
     return jsonify(data)
 
 @user.route('/me/rated' , methods=['GET'])
 @login_required
 def get_all_rated(user):
-    page = request.args.get('page', 1, type=int)
-    data = UsersService.get_all_rated_entries(user, page)
+    data = UsersService.get_all_rated_entries(user)
     return jsonify(data)
 
 @user.route('/me/statistics' , methods=['GET'])

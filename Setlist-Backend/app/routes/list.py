@@ -19,8 +19,9 @@ def create_list(user):
 
     name = data.get('name')
     description = data.get('description')
-    ListService.create_list(user, name, description)
-    return {'message': 'List created successfully'}, 201
+
+    new_list = ListService.create_list(user, name, description)
+    return jsonify({'message': 'List created successfully', 'list': new_list}), 201
 
 @list.route('/<list_id>', methods=['PATCH'])
 @login_required
