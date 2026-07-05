@@ -4,6 +4,8 @@ import PageHeadline, { PageHeadlineType } from "./PageHeadline";
 import HeaderSpacer from "./HeaderSpacer";
 import { useEffect, useState } from "react";
 import Footer from "./Footer";
+import ListGalleryWidget from "./ListGalleryWidget";
+import { getToken } from "./auth/auth";
 
 type Entry = {
   id: number,
@@ -13,9 +15,24 @@ type Entry = {
   genre: string
 }
 
+type List = {
+  id: number;
+  name: string;
+  creator: string;
+  creator_pfp: string | null;
+  like_count: number;
+  like_status: boolean;
+  preview_covers: string[];
+};
+
 export default function Homepage() {
 
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [charts, setCharts] = useState<Entry[]>([])
+  const [popularLists, setPopularLists] = useState<List[]>([])
+  const [newestLists, setNewestLists] = useState<List[]>([])
+
+  const token = getToken();
 
   useEffect(() => {
     fetch("http://localhost:5000/api/base_dataset/fetch")
@@ -27,38 +44,64 @@ export default function Homepage() {
     .catch(console.error);
   }, []);
 
-  const alternative = entries.filter(entry => entry.genre === "Alternative");
-  const rock = entries.filter(entry => entry.genre === "Rock");
-  const pop = entries.filter(entry => entry.genre === "Pop");
-  const hiphop = entries.filter(entry => entry.genre == "Rap/Hip Hop")
+  useEffect(() => {
+    fetch("http://localhost:5000/api/charts/get_all")
+    .then(response => response.json())
+    .then(data => {const values = Object.values(data) as Entry[];
+      const filteredCharts = values.filter(entry => entry.genre !== "Hörbücher");
+      setCharts(filteredCharts);
+    })
+    .catch(console.error);
+  }, []);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/list/popular", {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    })
+    .then(response => response.json())
+    .then(data => {setPopularLists((data))})
+    .catch(console.error)
+
+  }, []);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/list/newest", {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    })
+    .then(response => response.json())
+    .then(data => {setNewestLists((data))})
+    .catch(console.error)
+
+  }, []);
 
   return (
     <>
       <Header />
       <HeaderSpacer />
         <HomepageGalleryWidget
-          title="Discover music" 
+          title="Discover popular music" 
           items={entries}
         />
         <PageHeadline type={PageHeadlineType.TitleSubtitle} headlineText="Welcome to Setlist!" subtext="Discover your next favorite song!" />
 
         <HomepageGalleryWidget 
-          title="Rock" 
-          items={rock} 
+          title="Charts" 
+          items={charts} 
         />
-        <HomepageGalleryWidget 
-          title="Pop" 
-          items={pop} 
+        <ListGalleryWidget 
+          title="Popular lists"
+          items={popularLists}
         />
-        <HomepageGalleryWidget
-          title="Alternative / Punk" 
-          items={alternative}
-        />
-        <HomepageGalleryWidget
-          title="Hip Hop / Rap" 
-          items={hiphop}
+        <ListGalleryWidget 
+          title="New lists"
+          items={newestLists}
         />
         <Footer />
     </>
   );
 }
+//popular comments

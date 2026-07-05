@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import EntryMarkerWidget from "./EntryMarkerWidget";
 import UserMarkerWidget from "./UserMarkerWidget";
+import { UserStats } from "./types/userStats";
 
 type RatingCounts = {
   1: number;
@@ -11,9 +12,10 @@ type RatingCounts = {
 };
 
 type UserRatingWidgetProps = {
-  ratingCounts?: RatingCounts;
   averageRating?: number;
   threshold?: number;
+  stats: UserStats | null;
+  handlePress?: (interaction: string) => void;
 };
 
 const defaultRatingCounts: RatingCounts = {
@@ -24,8 +26,12 @@ const defaultRatingCounts: RatingCounts = {
   5: 51,
 };
 
-function UserRatingWidget({ ratingCounts = defaultRatingCounts, averageRating, threshold = 0.5 }: UserRatingWidgetProps) {
+function UserRatingWidget({averageRating, threshold = 0.5, stats, handlePress}: UserRatingWidgetProps) {
+
   const ratingKeys = [1, 2, 3, 4, 5] as const;
+
+  const ratings = stats?.ratings;
+  const ratingCounts = ratings?.distribution ?? defaultRatingCounts
 
   const computedAverage = useMemo(() => {
     if (averageRating !== undefined) {
@@ -108,7 +114,7 @@ function UserRatingWidget({ ratingCounts = defaultRatingCounts, averageRating, t
       </div>
       <hr className="my-6 border-slate-200" />
       <div className="py-5 flex items-center justify-center gap-6">
-        <UserMarkerWidget />
+        <UserMarkerWidget stats={stats} handlePress={handlePress}/>
       </div>
     </section>
   );

@@ -24,6 +24,20 @@ from app.services.statistics_service import StatisticsService
 # get comments, their status and likes of entry
 # -------------------------------------------------------------------------------------
 
+def _comment_like_status(user, model, field, comment_id):
+    if user is None:
+        return False
+
+    return (
+        db.session.query(model)
+        .filter(
+            field == comment_id,
+            model.user_id == user.id
+        )
+        .first()
+        is not None
+    )
+
 def _get_comment_album(user, album_id):
     comments = (db.session.query(AlbumComments).filter(AlbumComments.album_id == album_id).order_by(AlbumComments.id.desc()).all())
 
@@ -38,9 +52,7 @@ def _get_comment_album(user, album_id):
 
         like_count = (db.session.query(LikedAlbumComments).filter(LikedAlbumComments.album_comments_id == comment.id).count())
 
-        liked = (db.session.query(LikedAlbumComments).filter(LikedAlbumComments.album_comments_id == comment.id,LikedAlbumComments.user_id == user.id).first()
-        is not None
-        )
+        liked = _comment_like_status(user, LikedAlbumComments, LikedAlbumComments.album_comments_id, comment.id)
 
         results.append({
             "id": comment.id,
@@ -64,16 +76,14 @@ def _get_comment_single(user, single_id):
     results = []
 
     for comment in comments:
-        creator = db.session.get(Users, comments.creator_id)
+        creator = db.session.get(Users, comment.creator_id)
         creator_name = creator.name
         creator_pfp = creator.profile_picture
         creator_stats = StatisticsService.get_user_entry_status(comment.creator_id, single_id)
 
         like_count = (db.session.query(LikedSingleComments).filter(LikedSingleComments.single_comments_id == comment.id).count())
 
-        liked = (db.session.query(LikedSingleComments).filter(LikedSingleComments.single_comments_id == comment.id,LikedSingleComments.user_id == user.id).first()
-        is not None
-        )
+        liked = _comment_like_status(user, LikedSingleComments, LikedSingleComments.single_comments_id, comment.id)
 
         results.append({
             "id": comment.id,
@@ -98,7 +108,7 @@ def _get_comment_episode(user, episode_id):
     results = []
 
     for comment in comments:
-        creator = db.session.get(Users, comments.creator_id)
+        creator = db.session.get(Users, comment.creator_id)
         creator_name = creator.name
         creator_pfp = creator.profile_picture
         creator_stats = StatisticsService.get_user_entry_status(comment.creator_id, episode_id)
@@ -106,9 +116,7 @@ def _get_comment_episode(user, episode_id):
         like_count = (
             db.session.query(LikedEpisodeComments).filter(LikedEpisodeComments.episode_comments_id == comment.id).count())
 
-        liked = (db.session.query(LikedEpisodeComments).filter(LikedEpisodeComments.episode_comments_id == comment.id,LikedEpisodeComments.user_id == user.id).first()
-                 is not None
-                 )
+        liked = _comment_like_status(user, LikedEpisodeComments, LikedEpisodeComments.episode_comments_id, comment.id)
 
         results.append({
             "id": comment.id,
@@ -129,24 +137,21 @@ def _get_comment_episode(user, episode_id):
 def _get_comment_list(user, list_id):
     comments = (db.session.query(ListComments).filter(ListComments.list_id == list_id).all())
 
-    creator = db.session.get(Users, comments.creator_id)
-    creator_name = creator.name
-    creator_pfp = creator.profile_picture
-
     results = []
 
     for comment in comments:
+
+        creator = db.session.get(Users, comment.creator_id)
+
         like_count = (
             db.session.query(LikedListComments).filter(LikedListComments.comment_id == comment.id).count())
 
-        liked = (db.session.query(LikedListComments).filter(LikedListComments.comment_id == comment.id,LikedListComments.user_id == user.id).first()
-                 is not None
-                 )
+        liked = _comment_like_status(user, LikedListComments, LikedListComments.comment_id, comment.id)
 
         results.append({
             "id": comment.id,
-            "creator": creator_name,
-            "creator_pfp": creator_pfp,
+            "creator": creator.name,
+            "creator_pfp": creator.profile_picture,
             "text": comment.text,
             "like_count": like_count,
             "like_status": liked
@@ -400,7 +405,7 @@ class CommentService:
                 "type": row.type,
 
                 "like_count": row.like_count,
-                "like_status": (db.session.query(LikedAlbumComments).filter_by(album_comments_id=row.id, user_id=user.id).first()
+                "like_status": (False if user is None else db.session.query(LikedAlbumComments).filter_by(album_comments_id=row.id, user_id=user.id).first()
                     is not None
                     if row.type == "album" else
                     db.session.query(LikedSingleComments).filter_by(single_comments_id=row.id, user_id=user.id).first()
@@ -485,13 +490,13 @@ class CommentService:
             _unlike_album_comment(user, comment_id)
             return
 
-        if db.session.get(Albums, entry_id):
+        if db.session.get(Singles, entry_id):
             _unlike_single_comment(user, comment_id)
             return
 
-        if db.session.get(Albums, entry_id):
+        if db.session.get(Episodes, entry_id):
             _unlike_episode_comment(user, comment_id)
             return
 
-        if db.session.get(Albums, entry_id):
+        if db.session.get(Lists, entry_id):
             _unlike_list_comment(user, comment_id)
