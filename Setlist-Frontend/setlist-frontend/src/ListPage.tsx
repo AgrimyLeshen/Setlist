@@ -32,17 +32,13 @@ export default function Listpage() {
     .then(data => {setPopularLists((data))})
     .catch(console.error)
 
-  }, []);
 
-  useEffect(() => {
     fetch("http://localhost:5000/api/list/newest")
     .then(response => response.json())
     .then(data => {setNewestLists((data))})
     .catch(console.error)
 
-  }, []);
-
-  useEffect(() => {
+    
     fetch("http://localhost:5000/api/user/me/lists", {
       headers: token
         ? { Authorization: `Bearer ${token}` }

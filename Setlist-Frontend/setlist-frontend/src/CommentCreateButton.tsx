@@ -1,19 +1,46 @@
-
-
 import { useState, type FormEvent } from "react";
+import { getToken } from "./auth/auth";
 
-function CommentCreateButton() {
-    let userComment = ""; {/* insert Fetch */}
-    const [comment, setComment] = useState(userComment);
+function CommentCreateButton({entry_id, onNewComment}: {entry_id?: number, onNewComment: (comment: any) => void}) {
 
-    const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    const token = getToken();
+    const [comment, setComment] = useState("");
+
+    const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        
         if (comment.trim() === "") {
             alert("Comment cannot be empty.");
             return;
         }
-        else {
-            event.preventDefault();
-            console.log("Submitted comment:", comment);
+        if (!token) {
+            alert("You must be logged in.");
+            return;
+        }
+
+        try {
+            const res = await fetch(`http://localhost:5000/api/entry/${entry_id}/comments`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                     Authorization: `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    text: comment,
+                }),
+            });
+
+            if (!res.ok) throw new Error("Failed to create comment");
+
+            const data = await res.json();
+            console.log("Created comment:", data);
+
+            onNewComment(data.comment);
+            setComment("");
+        } 
+        catch (err) {
+            console.error(err);
+            alert("Something went wrong while creating the comment.");
         }
     };
 

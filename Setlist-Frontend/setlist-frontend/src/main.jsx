@@ -12,6 +12,8 @@ import RegisterPage from './RegisterPage.tsx'
 import ImpressumPage from './ImpressumPage.tsx'
 import UserPage from './UserPage.tsx'
 import Listpage from './ListPage.tsx';
+import ListContentPage from './ListContentPage.tsx';
+import UserContentPage from './UserContentPage.tsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -26,6 +28,8 @@ createRoot(document.getElementById('root')).render(
           <Route path= "/Impressum" element={<ImpressumPage />} />
           <Route path="/UserPage/:id" element={<UserPage />} />
           <Route path="/Listpage" element={<Listpage />} />
+          <Route path="/ListContentPage/:id" element={<ListContentPage/>} />
+          <Route path="/UserContentPage/:id/:interaction" element={<UserContentPage/>} />
         </Routes>
       </BrowserRouter>
     </AuthProvider>

@@ -1,19 +1,20 @@
 import Footer from "./Footer";
 import Header from "./Header";
 import HeaderSpacer from "./HeaderSpacer";
-import UserGalleryWidget from "./UserGaleryWidget";
+import UserGalleryWidget from "./UserGalleryWidget";
 import UserPageHeadline from "./UserPageHeadline";
 import UserRatingWidget from "./UserRatingWidget";
 import UserCommentsWidget from "./UserCommentWidget";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import UserPageTabs from "./UserPageTabs";
 import NotImplementedInfo from "./NotImplementedInfo";
 import { getToken } from "./auth/auth";
 import { UserStats } from "./types/userStats";
 import { useAuth } from "./auth/AuthContext";
+import OwnListWidget from "./OwnListWidget";
+import ListGalleryWidget from "./ListGalleryWidget";
 
-console.log("UserPage rendered");
 
 type Entry = {
   id: number,
@@ -23,48 +24,73 @@ type Entry = {
   genre: string
 }
 
-type User = {
-  user_id: number;
-  username: string;
-  profile_picture: string;
-}
+type List = {
+  id: number;
+  name: string;
+  creator: string;
+  creator_pfp: string | null;
+  like_count: number;
+  like_status: boolean;
+  preview_covers: string[];
+};
 
 function UserPage() {
 
   const { id } = useParams<{ id: string }>();
+  const token = getToken();
   const [activeTab, setActiveTab] = useState("profile");
-
+  const navigate = useNavigate();
   const { user } = useAuth();
 
   const [stats, setStatistics] = useState<UserStats | null>(null);
   const [entries, setEntries] = useState<Entry[]>([]);
+  const [ownLists, setOwnLists] = useState<List[]>([])
+  const [likedLists, setLikedLists] = useState<List[]>([])
 
   useEffect(() => {
     fetch(`http://localhost:5000/api/user/me/statistics`, {
         headers: {
-          Authorization: `Bearer ${getToken()}`
+          Authorization: `Bearer ${token}`
         }
     })
     .then(res => res.json())
     .then(setStatistics);
 
-  }, []);
 
-  console.log(stats)
-
-  useEffect(() => {
     fetch("http://localhost:5000/api/user/me/rated", {
       headers: {
-        Authorization: `Bearer ${getToken()}`
+        Authorization: `Bearer ${token}`
       }
     })
     .then(response => response.json())
-    .then(data => {const values = Object.values(data) as Entry[];
-      const filteredEntries = values.filter(entry => entry.genre !== "Hörbücher");
-      setEntries(filteredEntries);
-    })
+    .then(data => {setEntries((data))})
     .catch(console.error);
+
+
+    fetch("http://localhost:5000/api/user/me/lists", {
+      headers: {
+        Authorization: `Bearer ${token}`
+      }
+    })
+    .then(response => response.json())
+    .then(data => {setOwnLists((data))})
+    .catch(console.error)
+
+    
+    fetch("http://localhost:5000/api/user/me/lists/like", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+    })
+    .then(response => response.json())
+    .then(data => {setLikedLists((data))})
+    .catch(console.error)
+
   }, []);
+
+  const handlePress = (interaction: string) => {
+    navigate(`/UserContentPage/${user?.user_id}/${interaction}`);
+  }
 
   return (
     <>
@@ -80,9 +106,10 @@ function UserPage() {
       <UserPageTabs activeTab={activeTab} setActiveTab={setActiveTab} />
     {activeTab === "profile" && (
       <>
-        <UserRatingWidget stats={stats}/>
-        <UserGalleryWidget title="Entries" items={entries} />
-        {/* UserListWidget */}
+        <UserRatingWidget stats={stats} handlePress={handlePress}/>
+        <UserGalleryWidget title="Rated Entries" items={entries} handlePress={handlePress}/>
+        <OwnListWidget title="Own Lists" items={ownLists} />
+        <ListGalleryWidget title="Liked Lists" items={likedLists} />
         {/*<UserCommentsWidget userID={id!} />*/}
       </>
     )}

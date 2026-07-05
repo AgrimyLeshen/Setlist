@@ -159,7 +159,7 @@ export default function OwnListWidget({title,items,}: {title: string; items: Lis
                     key={list.id}
                     className="min-w-[320px] h-[330px] rounded-lg p-3 flex flex-col justify-between hover:scale-[1.02] transition"
                     >
-                    <Link to={`/list/${list.id}`}>
+                    <Link to={`/ListContentPage/${list.id}`}>
                         <div className="flex items-center mb-4">
                         {(list.preview_covers?.length ? list.preview_covers.slice(0, 3) : []).map((cover, i) => (
                             <img

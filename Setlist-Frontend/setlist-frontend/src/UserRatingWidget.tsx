@@ -15,6 +15,7 @@ type UserRatingWidgetProps = {
   averageRating?: number;
   threshold?: number;
   stats: UserStats | null;
+  handlePress?: (interaction: string) => void;
 };
 
 const defaultRatingCounts: RatingCounts = {
@@ -25,7 +26,7 @@ const defaultRatingCounts: RatingCounts = {
   5: 51,
 };
 
-function UserRatingWidget({averageRating, threshold = 0.5, stats}: UserRatingWidgetProps) {
+function UserRatingWidget({averageRating, threshold = 0.5, stats, handlePress}: UserRatingWidgetProps) {
 
   const ratingKeys = [1, 2, 3, 4, 5] as const;
 
@@ -113,7 +114,7 @@ function UserRatingWidget({averageRating, threshold = 0.5, stats}: UserRatingWid
       </div>
       <hr className="my-6 border-slate-200" />
       <div className="py-5 flex items-center justify-center gap-6">
-        <UserMarkerWidget stats={stats}/>
+        <UserMarkerWidget stats={stats} handlePress={handlePress}/>
       </div>
     </section>
   );
