@@ -90,14 +90,27 @@ def _remove_episode(list_, episode):
     db.session.delete(db_entry)
     db.session.commit()
 
+def _get_list_like_status(user, list_id):
+
+    if user is None:
+        return False
+
+    return (
+        db.session.query(LikedLists)
+        .filter(
+            LikedLists.user_id == user.id,
+            LikedLists.list_id == list_id
+        )
+        .first()
+        is not None
+    )
 
 class ListService:
 
     @staticmethod
-    def get_new_lists(page: int = 1):
-        offset = (page -1) * 30
+    def get_new_lists(user):
 
-        lists = (db.session.query(Lists).order_by(Lists.id.desc()).offset(offset).limit(30).all())
+        lists = (db.session.query(Lists).order_by(Lists.id.desc()))
 
         results = []
 
@@ -110,20 +123,18 @@ class ListService:
                 "description": list_.description,
                 "creator": creator.name,
                 "creator_pfp": creator.profile_picture,
-                "likes": db.session.query(LikedLists).filter(LikedLists.list_id == list_.id).count(),
+                "like_count": db.session.query(LikedLists).filter(LikedLists.list_id == list_.id).count(),
+                "like_status": _get_list_like_status(user, list_.id),
                 "preview_covers": ListService.get_preview_covers(list_)
             })
         return results
 
     @staticmethod
-    def get_popular_lists(page: int = 1):
-        offset = (page -1) * 30
+    def get_popular_lists(user):
 
         like_counts = (db.session.query(LikedLists.list_id,func.count(LikedLists.user_id).label("like_count"))
             .group_by(LikedLists.list_id)
             .order_by(func.count(LikedLists.user_id).desc())
-            .limit(30)
-            .offset(offset)
             .all()
         )
 
@@ -142,7 +153,8 @@ class ListService:
                 "description": list_.description,
                 "creator": creator.name,
                 "creator_pfp": creator.profile_picture,
-                "likes": like_count,
+                "like_count": like_count,
+                "like_status": _get_list_like_status(user, list_.id),
                 "preview_covers": ListService.get_preview_covers(list_)
             })
         return results

@@ -21,10 +21,13 @@ from app.models.ratings.ratings_episodes import RatingsEpisodes
 from app.models.ratings.ratings_singles import RatingsSingles
 
 
-def _user_has(model, user_id, entry_field, entry_id):
+def _user_has(model, user, entry_field, entry_id):
+    if user is None:
+        return False
+
     return (
         db.session.query(model.id)
-        .filter(model.user_id == user_id, entry_field == entry_id)
+        .filter(model.user_id == user.id, entry_field == entry_id)
         .first()
         is not None
     )
@@ -65,11 +68,14 @@ def _get_rating_stats(user, entry_id, model, entry_column):
         distribution[rating] = count
         total += count
 
-    user_rating = (
-        db.session.query(model.rating)
-        .filter(entry_column == entry_id, model.user_id == user.id)
-        .first()
-    )
+    if user is None:
+        user_rating = None
+    else:
+        user_rating = (
+            db.session.query(model.rating)
+            .filter(entry_column == entry_id, model.user_id == user.id)
+            .first()
+        )
 
     return {
         "distribution": distribution,
@@ -80,19 +86,19 @@ def _get_rating_stats(user, entry_id, model, entry_column):
 def _get_like_stats(user, entry_id, model, entry_column):
     return {
         "total": _count(model, entry_column, entry_id),
-        "user_status": _user_has(model, user.id, entry_column, entry_id)
+        "user_status": _user_has(model, user, entry_column, entry_id)
     }
 
 def _get_listened_stats(user, entry_id, model, entry_column):
     return {
         "total": _count(model, entry_column, entry_id),
-        "user_status": _user_has(model, user.id, entry_column, entry_id)
+        "user_status": _user_has(model, user, entry_column, entry_id)
     }
 
 def _get_backlog_stats(user, entry_id, model, entry_column):
     return {
         "total": _count(model, entry_column, entry_id),
-        "user_status": _user_has(model, user.id, entry_column, entry_id)
+        "user_status": _user_has(model, user, entry_column, entry_id)
     }
 
 class StatisticsService:

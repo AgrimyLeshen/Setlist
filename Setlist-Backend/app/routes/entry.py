@@ -3,7 +3,7 @@ from flask import Blueprint, jsonify, request
 
 from app.services.comment_service import CommentService
 from app.services.entry_service import EntryService
-from app import login_required
+from app import login_required, optional_login
 from app.services.interaction_service import InteractionService
 from app.services.statistics_service import StatisticsService
 
@@ -66,19 +66,19 @@ def rate_album(user, album_id):
     return {'message': 'Album rated successfully'}, 200
 
 @entry.route('/<album_id>/statistics' , methods=['GET'])
-@login_required
+@optional_login
 def get_album_statistics(user, album_id):
     data = StatisticsService.get_entry_statistics(user, album_id)
     return jsonify(data), 200
 
 @entry.route('/<album_id>/comments' , methods=['GET'])
-@login_required
+@optional_login
 def get_all_comments(user, album_id):
     data = CommentService.get_all_comments(user, album_id)
     return jsonify(data), 200
 
 @entry.route('/comments/popular' , methods=['GET'])
-@login_required
+@optional_login
 def get_popular_comments(user):
     data = CommentService.get_most_liked_comments(user)
     return jsonify(data), 200
