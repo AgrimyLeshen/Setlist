@@ -1,5 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import EntryMarkerWidget from "./EntryMarkerWidget";
+import { getToken } from "./auth/auth";
+import { EntryInteraction } from "./types/interaction";
+import EntryMarkerButton, { MarkerType } from "./EntryMarkerButton";
+
 
 type RatingCounts = {
   1: number;
@@ -10,54 +14,112 @@ type RatingCounts = {
 };
 
 type EntryRatingWidgetProps = {
-  ratingCounts?: RatingCounts;
-  averageRating?: number;
+  entryId: string;
+  entryType?: string;
+  interaction: EntryInteraction | null;
+  setInteraction: React.Dispatch<React.SetStateAction<EntryInteraction | null>>;
+  threshold: number;
 };
 
 const defaultRatingCounts: RatingCounts = {
-  1: 12,
-  2: 24,
-  3: 38,
-  4: 67,
-  5: 51,
+  1: 5,
+  2: 10,
+  3: 20,
+  4: 40,
+  5: 80,
 };
 
-function EntryRatingWidget({
-  ratingCounts = defaultRatingCounts,
-  averageRating,
-}: EntryRatingWidgetProps) {
+function EntryRatingWidget({entryId, entryType, interaction, setInteraction, threshold = 0.5}: EntryRatingWidgetProps) {
+
+  const rating = interaction?.ratings;
+  const ratingData = rating?.distribution ?? defaultRatingCounts
+
+  const token = getToken();
+  const isLoggedIn = !!token;
+
   const [selectedRating, setSelectedRating] = useState(0);
+
+  useEffect(() => {
+    setSelectedRating(interaction?.ratings.user_status ?? 0);
+  }, [interaction]);
+
   const [hoverRating, setHoverRating] = useState(0);
 
   const ratingKeys = [1, 2, 3, 4, 5] as const;
 
+
+  const sendRating = async (rating: number) => {
+    if (!token) return;
+
+    const res = await fetch(
+      `http://localhost:5000/api/entry/${entryId}/rate`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({ rating }),
+      }
+    );
+
+    if (!res.ok) {
+      alert("Failed to submit rating");
+    }
+  };
+
+  const handleClick = async (starIndex: number) => {
+    if (!isLoggedIn) {
+      alert("You must be logged in to rate");
+      return;
+    }
+
+    setSelectedRating(starIndex);
+
+    await sendRating(starIndex);
+    const res = await fetch(`http://localhost:5000/api/entry/${entryId}/statistics`,{
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    const data: EntryInteraction = await res.json();
+    setInteraction(data);
+
+  };
+
   const computedAverage = useMemo(() => {
-    if (averageRating !== undefined) {
-      return averageRating;
-    }
+    if (!rating) return 0;
 
-    const total = Object.values(ratingCounts).reduce((sum, value) => sum + value, 0);
-    if (total === 0) {
-      return 0;
-    }
+    const total = rating.total;
+    if (total === 0) return 0;
 
-    const sum = Object.entries(ratingCounts).reduce(
+    const sum = Object.entries(rating.distribution).reduce(
       (acc, [key, value]) => acc + Number(key) * value,
       0
     );
 
     return sum / total;
-  }, [averageRating, ratingCounts]);
+  }, [rating]);
 
-  const maxCount = useMemo(
-    () => Math.max(...Object.values(ratingCounts), 1),
-    [ratingCounts]
-  );
+  const maxCount = useMemo(() => {
+    if (!rating) return 1;
+    return Math.max(...Object.values(rating.distribution), 1);
+  }, [rating]);
 
-  const displayRating = hoverRating || selectedRating || computedAverage;
+  const displayRating = hoverRating || selectedRating || rating?.user_status || computedAverage;
+
+  const getActiveCount = (value: number) => {
+    if (Number.isInteger(value)) return Math.floor(value);
+    const base = Math.floor(value);
+    return base + (value - base > threshold ? 1 : 0);
+  };
+
+  const activeCount = getActiveCount(displayRating);
 
   const renderStar = (starIndex: number) => {
-    const isActive = starIndex <= Math.floor(displayRating);
+    const isActive = starIndex <= activeCount;
 
     return (
       <button
@@ -65,7 +127,7 @@ function EntryRatingWidget({
         type="button"
         onMouseEnter={() => setHoverRating(starIndex)}
         onMouseLeave={() => setHoverRating(0)}
-        onClick={() => setSelectedRating(starIndex)}
+        onClick={() => handleClick(starIndex)}
         aria-label={`Rate ${starIndex} star${starIndex > 1 ? "s" : ""}`}
         className={`inline-flex h-16 w-16 items-center justify-center rounded-none bg-transparent text-6xl transition-colors duration-200 focus:outline-none ${
           isActive
@@ -83,7 +145,7 @@ function EntryRatingWidget({
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-5 gap-0 px-4">
           {ratingKeys.map((rating) => {
-            const count = ratingCounts[rating];
+            const count = ratingData[rating];
             const height = Math.max((count / maxCount) * 100, 18);
             return (
               <div key={rating} className="flex flex-col items-center gap-0">
@@ -113,9 +175,15 @@ function EntryRatingWidget({
         </div>
       </div>
       <hr className="my-6 border-slate-200" />
-      <div className="flex items-center justify-center gap-6">
-        <EntryMarkerWidget />
+      <div className="py-5 flex items-center justify-center gap-6">
+        <EntryMarkerWidget
+          interaction={interaction}
+          setInteraction={setInteraction}
+          entryId={entryId}
+          entryType={entryType}
+        />
       </div>
+      <hr className="my-6" ></hr>
     </section>
   );
 }

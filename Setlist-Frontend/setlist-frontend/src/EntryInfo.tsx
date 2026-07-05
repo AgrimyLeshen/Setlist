@@ -1,5 +1,13 @@
-﻿import { useState } from "react";
+﻿import { useEffect, useMemo, useState } from "react";
 import EntryInfoDetails from "./EntryInfoDetails";
+import type { Entry } from "./types/entry";
+import EntryInfoReviews, { EntryReview } from "./EntryInfoReviews";
+import { getToken } from "./auth/auth";
+
+
+type EntryInfoProps = {
+    entry: Entry;
+}
 
 const tabs = [
   { id: "details", label: "Details" },
@@ -7,8 +15,65 @@ const tabs = [
   { id: "reviews", label: "Reviews" },
 ];
 
-function EntryInfo({ APIRoute }: { APIRoute: string }) {
+function EntryInfo({entry}: EntryInfoProps) {
+
   const [activeTab, setActiveTab] = useState("details");
+  const [reviews, setReviews] = useState<EntryReview[]>([]);
+
+  const id = entry.id
+
+  useEffect(() => {
+    if (!id) return;
+
+    fetch(`http://localhost:5000/api/entry/${id}/comments`, {
+      headers: {
+        Authorization: `Bearer ${getToken()}`,
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => {console.log(data);
+        setReviews(data);
+      })
+    .catch(console.error);
+  }, [id]);
+
+  const newestReviews = [...reviews];
+  const popularReviews = useMemo(() => [...reviews].sort((a, b) => b.like_count - a.like_count),[reviews]);
+
+  const toggleLike = async (reviewId: number, nextState: boolean) => {
+
+    const token = getToken();
+
+    if (!token) return;
+
+    const method = nextState ? "PATCH" : "DELETE";
+
+    const res = await fetch(`http://localhost:5000/api/entry/${id}/comments/${reviewId}/like`,
+      {
+        method,
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    );
+
+    if (!res.ok) {
+      console.error("Like request failed");
+      return;
+    }
+
+    setReviews(prev =>
+      prev.map(r =>
+        r.id === reviewId
+          ? {
+              ...r,
+              like_status: nextState,
+              like_count: r.like_count + (nextState ? 1 : -1),
+            }
+          : r
+      )
+    );
+  };
 
   return (
     <section className="w-full mx-auto px-4 py-10 sm:px-6 lg:px-8">
@@ -47,7 +112,7 @@ function EntryInfo({ APIRoute }: { APIRoute: string }) {
 
       <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
         {activeTab === "details" && (
-          <EntryInfoDetails APIRoute={APIRoute} />
+          <EntryInfoDetails entry={entry} />
         )}
 
         {activeTab === "tracks" && (
@@ -79,29 +144,17 @@ function EntryInfo({ APIRoute }: { APIRoute: string }) {
         )}
 
         {activeTab === "reviews" && (
-          <div className="space-y-6">
-            <div className="flex items-center justify-between gap-4">
-              <h2 className="text-xl font-semibold text-slate-900">Popular reviews</h2>
-              <button className="text-sm font-semibold text-slate-600 hover:text-slate-900">Show more &rarr;</button>
-            </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[1, 2, 3, 4].map((review) => (
-                <article key={review} className="rounded-3xl border border-slate-200 bg-slate-50 p-5 shadow-sm">
-                  <p className="text-sm font-semibold text-slate-900">Review by Rbotnik_99</p>
-                  <div className="mt-3 flex items-center gap-2 text-sm text-slate-500">
-                    <span>★★★★☆</span>
-                    <span>•</span>
-                    <span>Metal</span>
-                  </div>
-                  <p className="mt-4 text-sm leading-6 text-slate-700">
-                    “One of the albums of all time. This release has amazing energy, huge riffs, and a production style that really stands out.”
-                  </p>
-                  <div className="mt-4 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                    <span>1,456 likes</span>
-                  </div>
-                </article>
-              ))}
-            </div>
+          <div className="space-y-10">
+            <EntryInfoReviews
+              title="Popular Reviews"
+              reviews={popularReviews} 
+              onToggleLike={toggleLike}
+            />
+            <EntryInfoReviews
+              title="Newest Reviews"
+              reviews={newestReviews} 
+              onToggleLike={toggleLike}
+            />
           </div>
         )}
       </div>

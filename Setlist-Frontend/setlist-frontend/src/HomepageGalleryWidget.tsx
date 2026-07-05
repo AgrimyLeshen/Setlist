@@ -30,17 +30,17 @@ function HomepageGalleryWidget({ title, items}: { title: string; items: GalleryI
       </div>
       <hr></hr>
       <div className='mt-8 py-4 mb-8 mx-24 bg-neutral-300 rounded-[20px] flex justify-center'>
-        <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
+        <button onClick={handlePrevClick} disabled={currentIndex === 0} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-20">
           &lt;
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg" key={index}>
-            <Link to={`/EntryPage/${item.id}`}>
+            <Link to={`/EntryPage/${item.type}/${item.id}`}>
               <img className="w-[200px] h-[200px] object-cover object-center" src={item.cover_medium} alt={item.title} />
             </Link>
           </button>
         ))}
-        <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-50">
+        <button onClick={handleNextClick} disabled={!hasMoreItems} className="w-[100px] h-[200px] my-[3px] object-cover object-center text-3xl disabled:opacity-20">
           &gt;
         </button>
       </div>
