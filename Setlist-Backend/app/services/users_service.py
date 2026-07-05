@@ -42,7 +42,7 @@ class UsersService:
         data = db.session.get(Users, user.id)
 
         user_information = {
-            'id': user.id,
+            'user_id': user.id,
             'username': user.name,
             'email': user.email,
             'profile_picture': user.profile_picture

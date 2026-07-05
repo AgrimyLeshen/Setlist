@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, request
 
-from app import login_required
+from app import login_required, optional_login
 from app.routes.user import login
 from app.services.entry_service import EntryService
 from app.services.list_service import ListService
@@ -58,13 +58,15 @@ def get_list_content(list_id):
     return jsonify(data)
 
 @list.route('/newest', methods=['GET'])
-def get_newest_lists():
-    data = ListService.get_new_lists()
+@optional_login
+def get_newest_lists(user):
+    data = ListService.get_new_lists(user)
     return jsonify(data)
 
 @list.route('/popular', methods=['GET'])
-def get_popular_lists():
-    data = ListService.get_popular_lists()
+@optional_login
+def get_popular_lists(user):
+    data = ListService.get_popular_lists(user)
     return jsonify(data)
 
 @list.route('/<list_id>/like', methods=['PATCH'])

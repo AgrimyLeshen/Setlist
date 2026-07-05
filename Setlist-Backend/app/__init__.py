@@ -152,12 +152,33 @@ def login_required(f):
         return f(user = user, *args, **kwargs)
     return decorated
 
+def optional_login(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        token = request.headers.get("Authorization")
+
+        user = None
+
+        if token:
+            parts = token.split()
+
+            if len(parts) == 2 and parts[0].lower() == "bearer":
+                user_id = PasswordService.verify_token(parts[1])
+
+                if user_id:
+                    user = db.session.get(Users, user_id)
+
+        return f(user=user, *args, **kwargs)
+
+    return decorated
+
 def create_base_dataset(app: Flask):
     from app.services.base_dataset_service import BaseDatasetService
     with app.app_context():
         result = BaseDatasetService.initialize_dataset()
         app.logger.info(result)
 
+# has to be deleted if deployed on an actual server, only exist for demonstration of the charts service
 def debug_charts(app):
     with app.app_context():
         ChartsService.update_charts()
@@ -168,6 +189,6 @@ def start_scheduler(app):
         with app.app_context():
             ChartsService.update_charts()
 
-    # update every week (Monday 03:00)
-    scheduler.add_job(job, "cron", day_of_week="mon", hour=3, minute=0)
+    # update every month (Monday 03:00)
+    scheduler.add_job(job, "cron", day="1-7", day_of_week="mon", hour=3, minute=0)
     scheduler.start()
