@@ -32,6 +32,8 @@ export default function Homepage() {
   const [popularLists, setPopularLists] = useState<List[]>([])
   const [newestLists, setNewestLists] = useState<List[]>([])
 
+  const token = getToken();
+
   useEffect(() => {
     fetch("http://localhost:5000/api/base_dataset/fetch")
     .then(response => response.json())
@@ -54,9 +56,9 @@ export default function Homepage() {
 
   useEffect(() => {
     fetch("http://localhost:5000/api/list/popular", {
-      headers: {
-              Authorization: `Bearer ${getToken()}`
-      }
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
     })
     .then(response => response.json())
     .then(data => {setPopularLists((data))})
@@ -66,9 +68,9 @@ export default function Homepage() {
 
   useEffect(() => {
     fetch("http://localhost:5000/api/list/newest", {
-      headers: {
-              Authorization: `Bearer ${getToken()}`
-      }
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
     })
     .then(response => response.json())
     .then(data => {setNewestLists((data))})

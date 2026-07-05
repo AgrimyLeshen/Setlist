@@ -9,7 +9,17 @@ import type { Entry } from "./types/entry";
 import { EntryInteraction } from "./types/interaction";
 import { getToken } from "./auth/auth";
 import Footer from "./Footer";
+import EntryListWidget from "./EntryListWidget";
 
+type List = {
+  id: number;
+  name: string;
+  creator: string;
+  creator_pfp: string | null;
+  like_count: number;
+  like_status: boolean;
+  preview_covers: string[];
+};
 
 function EntryPage() {
 
@@ -18,6 +28,9 @@ function EntryPage() {
 
   const [entry, setEntry] = useState<Entry | null>(null);
   const [interaction, setInteraction] = useState<EntryInteraction | null>(null);
+  const [lists, setLists] = useState<List[]>([])
+
+  const token = getToken();
 
   console.log("id:", id);
   console.log("type:", type);
@@ -35,11 +48,20 @@ function EntryPage() {
 
     fetch(`http://localhost:5000/api/entry/${id}/statistics`, {
       headers: {
-        Authorization: `Bearer ${getToken()}`
+        Authorization: `Bearer ${token}`
       }
     })
     .then(res => res.json())
     .then(setInteraction);
+
+    fetch("http://localhost:5000/api/user/me/lists", {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    })
+    .then(response => response.json())
+    .then(data => {setLists((data))})
+    .catch(console.error)
 
   }, [id, type]);
 
@@ -70,6 +92,7 @@ function EntryPage() {
       <HeaderSpacer />
       <EntryHeadline entry={entry} />
       <EntryRatingWidget entryId={id} entryType={type} interaction={interaction} setInteraction={setInteraction} threshold={0.5} />
+      <EntryListWidget entry_id={id} items={lists}/>
       <EntryInfo entry={entry} />
       <Footer />
     </>

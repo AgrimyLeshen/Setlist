@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Footer from "./Footer";
 import ListGalleryWidget from "./ListGalleryWidget";
 import { getToken } from "./auth/auth";
+import OwnListWidget from "./OwnListWidget";
 
 
 type List = {
@@ -22,13 +23,11 @@ export default function Listpage() {
 
   const [popularLists, setPopularLists] = useState<List[]>([])
   const [newestLists, setNewestLists] = useState<List[]>([])
+  const [ownLists, setOwnLists] = useState<List[]>([])
+  const token = getToken();
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/list/popular", {
-      headers: {
-              Authorization: `Bearer ${getToken()}`
-      }
-    })
+    fetch("http://localhost:5000/api/list/popular")
     .then(response => response.json())
     .then(data => {setPopularLists((data))})
     .catch(console.error)
@@ -36,13 +35,21 @@ export default function Listpage() {
   }, []);
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/list/newest", {
-      headers: {
-              Authorization: `Bearer ${getToken()}`
-      }
-    })
+    fetch("http://localhost:5000/api/list/newest")
     .then(response => response.json())
     .then(data => {setNewestLists((data))})
+    .catch(console.error)
+
+  }, []);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/api/user/me/lists", {
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
+    })
+    .then(response => response.json())
+    .then(data => {setOwnLists((data))})
     .catch(console.error)
 
   }, []);
@@ -52,14 +59,19 @@ export default function Listpage() {
       <Header />
       <HeaderSpacer />
         <ListGalleryWidget 
-          title="Popular lists"
-          items={popularLists}
+            title="Popular lists"
+            items={popularLists}
         />
         <PageHeadline type={PageHeadlineType.TitleSubtitle} headlineText="Lists" subtext="Discover the collections of other Users" />
 
+        <OwnListWidget
+            title="Own lists"
+            items={ownLists}
+        />
+
         <ListGalleryWidget 
-          title="New lists"
-          items={newestLists}
+            title="New lists"
+            items={newestLists}
         />
 
         <Footer />

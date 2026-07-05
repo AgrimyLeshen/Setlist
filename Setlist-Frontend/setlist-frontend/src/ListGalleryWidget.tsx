@@ -37,7 +37,10 @@ export default function ListGalleryWidget({title,items,}: {title: string; items:
   
   const toggleLike = async (listId: number, nextState: boolean) => {
     const token = getToken();
-    if (!token) return;
+    if (!token) {
+      alert("You must be logged in.");
+      return;
+    }
 
     const method = nextState ? "PATCH" : "DELETE";
 

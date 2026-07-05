@@ -19,16 +19,16 @@ function EntryInfo({entry}: EntryInfoProps) {
 
   const [activeTab, setActiveTab] = useState("details");
   const [reviews, setReviews] = useState<EntryReview[]>([]);
-
+  const token = getToken();
   const id = entry.id
 
   useEffect(() => {
     if (!id) return;
 
     fetch(`http://localhost:5000/api/entry/${id}/comments`, {
-      headers: {
-        Authorization: `Bearer ${getToken()}`,
-      },
+      headers: token
+        ? { Authorization: `Bearer ${token}` }
+        : {}
     })
       .then((res) => res.json())
       .then((data) => {console.log(data);
@@ -42,9 +42,10 @@ function EntryInfo({entry}: EntryInfoProps) {
 
   const toggleLike = async (reviewId: number, nextState: boolean) => {
 
-    const token = getToken();
-
-    if (!token) return;
+    if (!token) {
+      alert("You must be logged in.");
+      return;
+    }
 
     const method = nextState ? "PATCH" : "DELETE";
 
