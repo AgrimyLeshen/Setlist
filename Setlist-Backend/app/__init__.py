@@ -55,13 +55,17 @@ from app.services.entry_service import EntryService
 from app.services.charts_service import ChartsService
 
 
-def create_app():
+def create_app(testing: bool = False) -> Flask:
     app: Flask = Flask(__name__)
 
     CORS(
         app,
         resources={r"/api/*": {"origins": "http://localhost:5173"}}
     )
+    if testing:
+        os.environ["SQLALCHEMY_DATABASE_URI"] = "sqlite:///:memory:"
+        os.environ["JWT_SECRET_KEY"] = "test_key"
+
 
     @app.route("/test")
     def test():
@@ -70,9 +74,10 @@ def create_app():
     setup_logging(app)
     create_database(app)
     create_services(app)
-    create_base_dataset(app)
-    debug_charts(app)
-    start_scheduler(app)
+    if not testing:
+        create_base_dataset(app)
+        debug_charts(app)
+        start_scheduler(app)
     create_routes(app)
     return app
 
@@ -192,3 +197,4 @@ def start_scheduler(app):
     # update every month (Monday 03:00)
     scheduler.add_job(job, "cron", day="1-7", day_of_week="mon", hour=3, minute=0)
     scheduler.start()
+
