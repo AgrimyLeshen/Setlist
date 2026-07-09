@@ -23,6 +23,8 @@ export default defineConfig({
         'src/HeaderSpacer.tsx',
         'src/HeaderSearchbar.tsx',
         'src/NotImplementedInfo.tsx',
+        'src/PageHeadline.tsx',
+        'src/ImpressumPage.tsx',
       ],
     },
   },
