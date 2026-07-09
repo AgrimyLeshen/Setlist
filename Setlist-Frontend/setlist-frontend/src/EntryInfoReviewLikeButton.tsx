@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { getToken } from "./auth/auth";
 
-function EntryInfoReviewLikeButton({ reviewId, likes, isLiked, onToggle }: { reviewId: number; likes: number; isLiked: boolean; onToggle: (next: boolean) => void; }) {
+function EntryInfoReviewLikeButton({ reviewId, likes, isLiked, onToggle }: { reviewId: number; likes?: number; isLiked?: boolean; onToggle: (next: boolean) => void; }) {
 
     return (
         <button
