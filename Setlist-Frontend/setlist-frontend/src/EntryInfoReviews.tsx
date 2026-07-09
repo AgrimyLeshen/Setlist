@@ -1,4 +1,3 @@
-import { EntryInfoComment } from "./EntryInfoComment";
 import EntryInfoReviewLikeButton from "./EntryInfoReviewLikeButton";
 
 

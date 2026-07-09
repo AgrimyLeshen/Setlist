@@ -4,7 +4,6 @@ import HeaderSpacer from "./HeaderSpacer";
 import UserGalleryWidget from "./UserGalleryWidget";
 import UserPageHeadline from "./UserPageHeadline";
 import UserRatingWidget from "./UserRatingWidget";
-import UserCommentsWidget from "./UserCommentWidget";
 import { useNavigate, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import UserPageTabs from "./UserPageTabs";
@@ -110,7 +109,6 @@ function UserPage() {
         <UserGalleryWidget title="Rated Entries" items={entries} handlePress={handlePress}/>
         <OwnListWidget title="Own Lists" items={ownLists} />
         <ListGalleryWidget title="Liked Lists" items={likedLists} />
-        {/*<UserCommentsWidget userID={id!} />*/}
       </>
     )}
     {activeTab === "activity" && (
