@@ -52,7 +52,7 @@ function UserGalleryWidget({ title, items, handlePress}: Props) {
         </button>
         {displayedItems.map((item, index) => (
           <button className="w-[200px] h-[200px] m-[3px] border border-black overflow-hidden rounded-lg hover:scale-[1.02] transition" key={index}>
-            <Link to={`/EntryPage/${item.type}/${item.id}`}>
+            <Link to={`/EntryPage/${item.id}`}>
               <img className="w-[200px] h-[200px] object-cover object-center" src={item.cover_medium} alt={item.title} />
             </Link>
           </button>

@@ -65,7 +65,7 @@ export default function ListContent({items}: {items: GalleryItem[]}) {
                     {filtered.map(entry => (
                         <Link
                             key={entry.id}
-                            to={`/EntryPage/${entry.type}/${entry.id}`}
+                            to={`/EntryPage/${entry.id}`}
                             className="group"
                         >
                             <img

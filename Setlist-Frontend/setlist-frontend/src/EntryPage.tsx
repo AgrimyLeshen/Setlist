@@ -33,15 +33,14 @@ function EntryPage() {
   const token = getToken();
 
   console.log("id:", id);
-  console.log("type:", type);
 
   useEffect(() => {
 
-    console.log("useEffect", { id, type });
+    console.log("useEffect", { id });
 
-    if (!id || !type) return;
+    if (!id ) return;
 
-    fetch(`http://localhost:5000/api/entry/${type}/${id}`)
+    fetch(`http://localhost:5000/api/entry/${id}`)
     .then(response => response.json())
     .then(data => {setEntry((data))})
     .catch(console.error)
@@ -63,7 +62,7 @@ function EntryPage() {
     .then(data => {setLists((data))})
     .catch(console.error)
 
-  }, [id, type]);
+  }, [id]);
 
 
   if (!id) {
