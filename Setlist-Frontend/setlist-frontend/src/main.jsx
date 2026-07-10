@@ -23,7 +23,7 @@ createRoot(document.getElementById('root')).render(
           <Route path="/Login" element={<LoginPage />} />
           <Route path='/' element={<Homepage />} />
           <Route path="/MusicPage" element={<MusicPage />} />
-          <Route path="/EntryPage/:type/:id" element={<EntryPage />} />
+          <Route path="/EntryPage/:id" element={<EntryPage />} />
           <Route path='/Register' element={<RegisterPage />} />
           <Route path= "/Impressum" element={<ImpressumPage />} />
           <Route path="/UserPage/:id" element={<UserPage />} />
