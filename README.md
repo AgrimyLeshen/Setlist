@@ -46,6 +46,8 @@ Frontend:
 
     *Note: For examples of user interactions and comments in entries, take a look into "Dark Side of the Moon" by Pink Floyd
 
+    *Note: Create an own user account or use the login data from one of the dummy users
+
 
 ## Testing
 
