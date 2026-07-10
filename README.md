@@ -26,8 +26,15 @@ https://www.figma.com/design/oMAZEfK0gJdEiICHVPJCF5/Setlist?node-id=0-1&t=5SzFo4
 Backend:
 
     (Pycharm as recommended IDE)
+
     1. Install all requirement via 'requirements.txt' 
     2. `docker compose up` (better to start it twice for the database to build without tables missing)
+
+    *Note: The base dataset needs 60s-90s to complete its fetch. Wait till a print of db entries appears in the docker terminal before running
+           the docker compose a second time
+
+    3. run `dummy_users.py` for simulation of dummy users and interactions in the database
+
     !!! Backend must run before the Frontend or no database will load !!!
 
 
@@ -36,6 +43,8 @@ Frontend:
     1. `npm install`
     2. `npm run dev`
     3. open the localhost on your browser
+
+    *Note: For examples of user interactions and comments in entries, take a look into "Dark Side of the Moon" by Pink Floyd
 
 
 ## Testing
