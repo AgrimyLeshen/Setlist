@@ -11,7 +11,7 @@ services:
       db:
         condition: service_healthy
     environment:
-      - SQLALCHEMY_DATABASE_URI=postgresql://postgres:postgres@db:5432/setlist
+      - SQLALCHEMY_DATABASE_URI=postgresql+psycopg2://postgres:postgres@db:5432/setlist
       - JWT_SECRET_KEY=a_long_secret_key_that_should_be_set_here_and_not_leaked
 
   db:

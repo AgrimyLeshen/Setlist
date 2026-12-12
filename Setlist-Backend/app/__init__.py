@@ -33,11 +33,11 @@ from app.models.ratings.ratings_singles import RatingsSingles
 from app.models.ratings.ratings_episodes import RatingsEpisodes
 from app.models.ratings.ratings_albums import RatingsAlbums
 
+from app.models.lists.lists import Lists
 from app.models.lists.liked_lists import LikedLists
 from app.models.lists.lists_albums import ListsAlbums
 from app.models.lists.lists_episodes import ListsEpisodes
 from app.models.lists.lists_singles import ListsSingles
-from app.models.lists.lists import Lists
 
 from app.models.comments.list_comments import ListComments
 from app.models.comments.single_comments import SingleComments
@@ -116,7 +116,7 @@ def create_services(app: Flask):
 
 def create_database(app: Flask):
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get("SQLALCHEMY_DATABASE_URI",
-                                                           "postgresql://user:password@localhost:5432/mydb")
+                                                           "postgresql+psycopg2://user:password@localhost:5432/mydb")
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
     app.logger.info(f"Connecting to database: {app.config['SQLALCHEMY_DATABASE_URI']}")
